@@ -47,7 +47,7 @@
         @media (max-width: 480px) { .cta-principal, .cta-secundario { width: 100%; justify-content: space-between; } .cta-secundario { justify-content: flex-start; } }
         #topografia { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
         .portada-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: center; }
-        .portada h1 { font-size: clamp(2.7rem, 5.8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; max-width: 13ch; }
+        .portada h1 { font-size: clamp(2.7rem, 5.8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; max-width: 15ch; }
         .portada-lead { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--s-texto); max-width: 42ch; margin: 1.75rem 0 2rem; }
         .boton-oro { background: var(--s-oro); border-color: var(--s-oro); color: #0B0C0A; }
         .boton-oro:hover { background: #DDBE85; border-color: #DDBE85; color: #0B0C0A; text-decoration: none; }
@@ -56,9 +56,9 @@
         .oscura a.boton-oro, .oscura a.boton-oro:hover { color: #0B0C0A; }
         .oscura a.boton-crema { color: #F1EEE4; }
         .oscura a.boton-crema:hover { color: #0B0C0A; }
-        .prueba { display: flex; align-items: center; gap: 0.9rem; margin-top: 2.5rem; padding: 0.9rem 1.1rem; border: 1px solid var(--s-linea); border-radius: 12px; background: rgba(20, 22, 18, 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); max-width: 30rem; }
-        .prueba strong { font-size: 1.6rem; font-weight: 800; color: var(--s-oro); letter-spacing: -0.02em; line-height: 1; }
-        .prueba span { font-size: 0.95rem; line-height: 1.4; color: var(--s-texto); }
+        .prueba { margin-top: 2.25rem; max-width: 30rem; }
+        .prueba strong { font-weight: 800; color: var(--s-tinta); }
+        .prueba span { font-size: 1rem; line-height: 1.5; color: var(--s-texto); }
         .linea-titulo { padding-bottom: 0.04em; }
 
         /* Collage: los trabajos; el que apuntas pasa al frente */
@@ -76,14 +76,13 @@
 
         /* Dónde se te escapan clientes: cuatro problemas que llevan a su servicio */
         #problemas { padding-bottom: 0; }
-        .fugas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-        .fuga { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; height: 100%; min-height: 11rem; padding: 1.4rem 1.4rem 1.2rem; border: 1.5px solid var(--linea); border-radius: 16px; background: var(--superficie); text-decoration: none; transition: border-color .2s ease, transform .2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .fuga strong { color: var(--tinta); font-size: 1.12rem; line-height: 1.35; font-weight: 700; text-wrap: balance; }
-        .fuga span { color: var(--acento); font-weight: 700; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
-        .fuga:hover { border-color: var(--acento); transform: translateY(-3px); text-decoration: none; }
-        .fuga:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
-        @media (max-width: 960px) { .fugas { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 520px) { .fugas { grid-template-columns: 1fr; } .fuga { min-height: 0; } }
+        .fugas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+        .fuga { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: baseline; gap: 0.4rem 2rem; padding: 1.4rem 0.25rem; border-bottom: 1px solid var(--linea); text-decoration: none; transition: background-color .2s ease, padding .2s ease; }
+        .fuga strong { color: var(--tinta); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+        .fuga span { color: var(--acento); font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1.5px; justify-self: end; }
+        .fuga:hover { background: var(--superficie); padding-inline: 1rem; text-decoration: none; }
+        .fuga:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+        @media (max-width: 640px) { .fuga { grid-template-columns: 1fr; } .fuga span { justify-self: start; } }
 
         /* Precios dentro de los servicios */
         .precio { margin: 1rem 0 0; color: var(--s-tenue); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
@@ -315,7 +314,7 @@
                 </div>
                 <p class="cta-nota" data-entra>20 minutos de conversación y un informe de una página con lo que haría primero. Sin compromiso.</p>
                 {% with p=proyectos.0 %}{% with m=p.metricas_validas.0 %}{% if m %}
-                <p class="prueba" data-entra><strong>{{ m.valor }}</strong><span>{{ m.etiqueta|capfirst }} de {{ p.titulo }}{% if '28 días' in m.nota %} en 28 días{% endif %}.</span></p>
+                <p class="prueba" data-entra><span><strong>{{ m.valor }}</strong> {{ m.etiqueta|lower }} de {{ p.titulo }}{% if '28 días' in m.nota %} en 28 días{% endif %}.</span></p>
                 {% endif %}{% endwith %}{% endwith %}
             </div>
             <div class="collage">
@@ -332,7 +331,7 @@
     <section id="problemas" class="seccion contenedor" aria-labelledby="problemas-titulo">
         <div class="seccion-cabeza">
             <h2 id="problemas-titulo">¿Dónde se te escapan clientes?</h2>
-            <p>Casi siempre es uno de estos cuatro. Elige el que más se parece a tu negocio.</p>
+            <p>Elige el que más se parece a lo que te pasa hoy.</p>
         </div>
         <ul class="fugas" role="list">
             <li><a class="fuga" href="#p-encuentren"><strong>No apareces cuando te buscan en Google</strong><span>Que te encuentren</span></a></li>
@@ -671,7 +670,7 @@
                 </details>
                 <details name="faq">
                     <summary>¿Cómo funciona el kit de reseñas?</summary>
-                    <p>Dejo en tu mesa o en la caja un acrílico con un chip NFC y un código QR. El cliente acerca el celular y se abre directo la ventana para dejar su reseña en Google. Todos llegan al mismo lugar, sin filtros ni premios, porque así lo exigen las reglas de Google y así tus reseñas no se borran.</p>
+                    <p>Dejo en tu mesa o en la caja un acrílico con un chip NFC y un código QR. El cliente acerca el celular y se abre directo la ventana para dejar su reseña en Google. Todos llegan al mismo lugar, sin filtros ni premios, porque Google no permite filtrar ni premiar reseñas y así no arriesgas que las elimine.</p>
                 </details>
                 <details name="faq">
                     <summary>¿Puedo pagar en cuotas?</summary>
