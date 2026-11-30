@@ -5,43 +5,32 @@
 
 {% block estilos %}
         /* Secciones oscuras con el verde del logo: iguales en tema claro y oscuro */
-        .oscura { --s-fondo: #0B0C0A; --s-superficie: #141612; --s-linea: #262922; --s-tinta: #F1EEE4; --s-texto: #C9CDBE; --s-tenue: #A3A895; --s-oro: #C9A465;
-            background: #0E0F0C; border-block: 1px solid #1C1E19; color: var(--s-texto); position: relative; isolation: isolate; }
+        .oscura { --s-fondo: #12202A; --s-superficie: #182B36; --s-linea: #2B4150; --s-tinta: #F1EEE4; --s-texto: #C3CDCC; --s-tenue: #A4B4B8; --s-oro: #C9A465;
+            background: #132330; border-block: 1px solid #22394A; color: var(--s-texto); position: relative; isolation: isolate; }
         .oscura h1, .oscura h2, .oscura h3 { color: var(--s-tinta); }
         .oscura a { color: var(--s-oro); }
         .oscura :focus-visible { outline-color: var(--s-oro); }
 
         /* Portada */
         .portada { padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem); overflow: hidden; }
-        .portada::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 90% at 78% 30%, #17180F 0%, transparent 70%), radial-gradient(60% 70% at 10% 100%, #11120E 0%, transparent 70%); }
-        /* Fondo de la portada: fibra óptica en dorado que se funde con el negro hacia el texto */
-        .portada-fondo { position: absolute; inset: 0; z-index: -3; pointer-events: none; background: #0B0C0A url("{% static 'main/portada-fibra.webp' %}") center right / cover no-repeat; opacity: 0.6; -webkit-mask-image: linear-gradient(100deg, transparent 8%, rgba(0, 0, 0, 0.55) 38%, #000 70%), linear-gradient(#000 70%, transparent); mask-image: linear-gradient(100deg, transparent 8%, rgba(0, 0, 0, 0.55) 38%, #000 70%), linear-gradient(#000 70%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-        @media (max-width: 900px) { .portada-fondo { background-image: url("{% static 'main/portada-fibra-960.webp' %}"); opacity: 0.35; -webkit-mask-image: linear-gradient(#000 30%, transparent 85%); mask-image: linear-gradient(#000 30%, transparent 85%); } }
-        @supports (animation-timeline: scroll()) {
-            @media (prefers-reduced-motion: no-preference) {
-                .portada-fondo { animation: fondo-deriva linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-                @keyframes fondo-deriva { to { transform: translateY(60px) scale(1.06); } }
-            }
-        }
-        #topografia { opacity: 0.55; }
+        .portada::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 90% at 78% 30%, #1A3140 0%, transparent 70%), radial-gradient(60% 70% at 10% 100%, #152733 0%, transparent 70%); }
+        #topografia { opacity: 0.9; }
         /* CTA de la portada */
         .portada-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
         .cta-principal, .cta-secundario { position: relative; display: inline-flex; align-items: center; gap: 0.9rem; min-height: 60px; border-radius: 999px; font-weight: 800; font-size: 1.08rem; text-decoration: none; overflow: hidden; isolation: isolate; transition: transform .3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow .3s ease, background-color .3s ease, border-color .3s ease; }
-        .cta-principal { padding: 0.4rem 0.45rem 0.4rem 1.6rem; background: linear-gradient(180deg, #D9BC85, #C9A465); color: #0B0C0A; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 20px 44px -18px rgba(201, 164, 101, 0.95); }
-        .cta-principal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%); translate: -120% 0; transition: translate .7s ease; }
-        .cta-principal:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 26px 52px -18px rgba(201, 164, 101, 1); color: #0B0C0A; text-decoration: none; }
-        .cta-principal:hover::before { translate: 120% 0; }
+        .cta-principal { padding: 0.4rem 0.45rem 0.4rem 1.6rem; background: #C9A465; color: #12202A; }
+        .cta-principal:hover { transform: translateY(-2px); background: #DDBE85; color: #12202A; text-decoration: none; }
         .cta-flecha { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; }
         .cta-flecha svg { width: 20px; height: 20px; transition: transform .35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .cta-principal .cta-flecha { background: #0B0C0A; color: #C9A465; }
+        .cta-principal .cta-flecha { background: #12202A; color: #C9A465; }
         .cta-principal:hover .cta-flecha svg { transform: translateX(3px); }
         .cta-secundario { padding: 0.4rem 1.5rem 0.4rem 0.45rem; color: #F1EEE4; background: rgba(241, 238, 228, 0.06); border: 1px solid rgba(241, 238, 228, 0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
         .cta-secundario .cta-flecha { background: rgba(241, 238, 228, 0.1); color: #F1EEE4; transition: background-color .3s ease, color .3s ease; }
         .cta-secundario:hover { border-color: #C9A465; color: #FFFFFF; text-decoration: none; }
-        .cta-secundario:hover .cta-flecha { background: #F1EEE4; color: #0B0C0A; }
+        .cta-secundario:hover .cta-flecha { background: #F1EEE4; color: #12202A; }
         .cta-secundario:hover .cta-flecha svg { transform: translateY(3px); }
         .cta-principal:focus-visible, .cta-secundario:focus-visible { outline: 3px solid #C9A465; outline-offset: 3px; }
-        .portada a.cta-principal, .portada a.cta-principal:hover { color: #0B0C0A; }
+        .portada a.cta-principal, .portada a.cta-principal:hover { color: #12202A; }
         .portada a.cta-secundario, .portada a.cta-secundario:hover { color: #F1EEE4; }
         .cta-nota { margin: 0.9rem 0 0; color: var(--s-tenue); font-size: 0.95rem; }
         @media (max-width: 480px) { .cta-principal, .cta-secundario { width: 100%; justify-content: space-between; } .cta-secundario { justify-content: flex-start; } }
@@ -49,13 +38,13 @@
         .portada-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: center; }
         .portada h1 { font-size: clamp(2.7rem, 5.8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; max-width: 15ch; }
         .portada-lead { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--s-texto); max-width: 42ch; margin: 1.75rem 0 2rem; }
-        .boton-oro { background: var(--s-oro); border-color: var(--s-oro); color: #0B0C0A; }
-        .boton-oro:hover { background: #DDBE85; border-color: #DDBE85; color: #0B0C0A; text-decoration: none; }
+        .boton-oro { background: var(--s-oro); border-color: var(--s-oro); color: #12202A; }
+        .boton-oro:hover { background: #DDBE85; border-color: #DDBE85; color: #12202A; text-decoration: none; }
         .boton-crema { border-color: #F1EEE4; color: #F1EEE4; background: transparent; }
-        .boton-crema:hover { background: #F1EEE4; color: #0B0C0A; text-decoration: none; }
-        .oscura a.boton-oro, .oscura a.boton-oro:hover { color: #0B0C0A; }
+        .boton-crema:hover { background: #F1EEE4; color: #12202A; text-decoration: none; }
+        .oscura a.boton-oro, .oscura a.boton-oro:hover { color: #12202A; }
         .oscura a.boton-crema { color: #F1EEE4; }
-        .oscura a.boton-crema:hover { color: #0B0C0A; }
+        .oscura a.boton-crema:hover { color: #12202A; }
         .prueba { margin-top: 2.25rem; max-width: 30rem; }
         .prueba strong { font-weight: 800; color: var(--s-tinta); }
         .prueba span { font-size: 1rem; line-height: 1.5; color: var(--s-texto); }
@@ -69,7 +58,7 @@
         .collage-item:nth-child(2) { top: 36%; left: 20%; z-index: 2; }
         .collage-item:nth-child(3) { top: 62%; left: 6%; z-index: 3; }
         .collage-item:hover, .collage-item:focus-visible { z-index: 5; transform: translateY(-8px) scale(1.02); }
-        .collage-nombre { position: absolute; left: 50%; bottom: 0.9rem; translate: -50% 6px; background: #F1EEE4; color: #0B0C0A; font-weight: 700; font-size: 0.95rem; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .2s ease, translate .2s ease; }
+        .collage-nombre { position: absolute; left: 50%; bottom: 0.9rem; translate: -50% 6px; background: #F1EEE4; color: #12202A; font-weight: 700; font-size: 0.95rem; padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .2s ease, translate .2s ease; }
         .collage-item:hover .collage-nombre, .collage-item:focus-visible .collage-nombre { opacity: 1; translate: -50% 0; }
 
         .seccion { padding-block: clamp(4.5rem, 10vw, 8rem); }
@@ -89,12 +78,26 @@
         .precio strong { color: var(--s-oro); font-size: 1.15rem; font-weight: 800; }
         .foco[id] { scroll-margin-top: 6rem; }
         .niveles { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; position: relative; }
-        .niveles li { display: grid; gap: 0.15rem; padding: 0.85rem 1rem; border: 1px solid var(--s-linea); border-radius: 12px; background: rgba(11, 12, 10, 0.5); }
+        .niveles li { display: grid; gap: 0.15rem; padding: 0.85rem 1rem; border: 1px solid var(--s-linea); border-radius: 12px; background: rgba(18, 32, 42, 0.5); }
         .niveles b { color: var(--s-tinta); font-weight: 700; }
         .niveles small { color: var(--s-tenue); font-size: 0.88rem; line-height: 1.35; }
         .niveles em { font-style: normal; color: var(--s-oro); font-weight: 800; font-variant-numeric: tabular-nums; }
         .nfc-foto { width: 100%; max-width: 22rem; height: auto; margin: 0 auto 0.5rem; border-radius: 14px; position: relative; }
         .foco-grande:has(.nfc-foto) h3 { margin-top: 0.5rem; }
+        .nfc-grupo { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+        .foco.nfc { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem 2.5rem; align-items: center; padding: clamp(1.25rem, 3vw, 2.25rem); }
+        .foco.nfc h3 { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+        .foco.nfc p { color: var(--s-texto); }
+        .carta { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+        .carta li { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; align-items: baseline; column-gap: 0.75rem; padding: 1.35rem 0; border-bottom: 1px solid var(--s-linea); scroll-margin-top: 6rem; }
+        .carta li:first-child { border-top: 1px solid var(--s-linea); }
+        .carta h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); }
+        .carta-puntos { align-self: baseline; border-bottom: 2px dotted color-mix(in oklab, var(--s-oro) 45%, transparent); height: 0.9em; }
+        .carta-precio { margin: 0; color: var(--s-tenue); font-size: 0.95rem; white-space: nowrap; }
+        .carta-precio strong { color: var(--s-oro); font-size: 1.2rem; font-weight: 800; }
+        .carta-detalle { grid-column: 1 / -1; margin: 0.4rem 0 0; color: var(--s-texto); max-width: 60ch; }
+        @media (max-width: 760px) { .foco.nfc { grid-template-columns: 1fr; } .nfc-foto { max-width: 18rem; } }
+        @media (max-width: 560px) { .carta li { grid-template-columns: minmax(0, 1fr); } .carta-puntos { display: none; } .carta-precio { margin-top: 0.25rem; } }
         .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
         @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
         .seccion-cabeza { margin-bottom: 3rem; max-width: 44rem; }
@@ -179,7 +182,7 @@
         .boton-texto[hidden] { display: none; }
 
         .boleta { position: sticky; top: 6rem; border-radius: 20px; overflow: hidden; border: 1px solid var(--linea); background: var(--superficie); box-shadow: var(--sombra); }
-        .boleta-cabeza { background: #0B0C0A; color: #F1EEE4; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+        .boleta-cabeza { background: #12202A; color: #F1EEE4; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
         .boleta-cabeza img { width: 30px; height: auto; }
         .boleta-cabeza h3 { color: #F1EEE4; font-size: 1.1rem; }
         .boleta-cuerpo { padding: 1.5rem; display: grid; gap: 1.25rem; }
@@ -209,7 +212,7 @@
         .chip { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #F1EEE4; color: var(--c, #7A5C2B); box-shadow: 0 0 0 3px var(--s-superficie); transition: transform .25s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .chip + .chip { margin-left: -6px; }
         .chip svg { width: 22px; height: 22px; fill: currentColor; }
-        .chip.metodo { background: #17180F; color: #C9A465; box-shadow: 0 0 0 3px var(--s-superficie), inset 0 0 0 1px rgba(201, 164, 101, 0.45); }
+        .chip.metodo { background: #1A3140; color: #C9A465; box-shadow: 0 0 0 3px var(--s-superficie), inset 0 0 0 1px rgba(201, 164, 101, 0.45); }
         .chip.metodo svg { fill: none; }
         .aporte:hover .chip { transform: translateY(-3px); }
         .aporte:hover .chip + .chip { transform: translateY(-3px) translateX(4px); }
@@ -296,7 +299,6 @@
 
 {% block contenido %}
     <section class="portada oscura" aria-labelledby="titulo">
-        <div class="portada-fondo" aria-hidden="true"></div>
         <canvas id="topografia" aria-hidden="true"></canvas>
         <div class="contenedor portada-grid">
             <div>
@@ -381,58 +383,48 @@
         <div class="contenedor">
             <div class="seccion-cabeza">
                 <h2 id="servicios-titulo">Servicios y precios</h2>
-                <p>Precios de referencia, en pesos chilenos. Cada proyecto parte con un diagnóstico; si no necesitas un sitio nuevo, te lo digo.</p>
+                <p>Precios de referencia en pesos chilenos. Cada proyecto parte con un diagnóstico, y si no necesitas un sitio nuevo, te lo digo.</p>
             </div>
-            <ul class="bento" data-foco>
-                <li class="foco foco-grande" id="p-nfc">
-                    <img class="nfc-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 600px) 80vw, 352px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
-                    <h3>Reseñas en Google con un toque</h3>
-                    <p>Tus clientes acercan el celular al acrílico de la mesa o la caja y llegan directo a dejar su reseña. Sin apps y con código QR de respaldo para cualquier teléfono.</p>
-                    <ul class="niveles" role="list">
-                        <li><b>Básico</b><small>Acrílico de sobremesa configurado</small><em>$19.990</em></li>
-                        <li><b>Plus</b><small>Acrílico y tarjeta NFC personalizada</small><em>$25.990</em></li>
-                        <li><b>5 mesas</b><small>Cinco acrílicos para un local chico</small><em>$69.990</em></li>
-                        <li><b>10 mesas</b><small>Diez acrílicos y una tarjeta para la caja</small><em>$119.990</em></li>
-                    </ul>
-                    <p class="precio">Seguimiento mensual de reseñas, con respuesta y reporte: <strong>$9.990</strong> al mes.</p>
-                </li>
-                <li class="foco" id="p-encuentren">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                    <h3>Que te encuentren</h3>
-                    <p>Ficha de Google ordenada, página de presentación, SEO local y kit de reseñas incluido.</p>
-                    <p class="precio">Desde <strong>$120.000</strong></p>
-                </li>
-                <li class="foco" id="p-reserven">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg>
-                    <h3>Que te reserven</h3>
-                    <p>Sitio completo para celular, carta o servicios, y WhatsApp con el mensaje ya escrito.</p>
-                    <p class="precio">Desde <strong>$250.000</strong></p>
-                </li>
-                <li class="foco">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h3M7.5 16.5h3M13.5 13h3"/></svg>
-                    <h3>Agenda o sistema a medida</h3>
-                    <p>Reservas en línea, panel que tú administras y avisos automáticos.</p>
-                    <p class="precio">Desde <strong>$220.000</strong></p>
-                </li>
-                <li class="foco">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>
-                    <h3>Que te compren</h3>
-                    <p>Tienda online con pagos, catálogo y despacho.</p>
-                    <p class="precio">Desde <strong>$400.000</strong></p>
-                </li>
-                <li class="foco" id="p-automatizar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>
-                    <h3>Menos trabajo manual</h3>
-                    <p>Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA.</p>
-                    <p class="precio">Desde <strong>$120.000</strong> por flujo</p>
-                </li>
-                <li class="foco foco-ancho">
+            <div class="nfc-grupo" data-foco>
+                <article class="foco nfc" id="p-nfc" aria-labelledby="nfc-titulo">
+                    <img class="nfc-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 760px) 80vw, 360px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
                     <div>
-                        <h3>Acompañamiento mensual</h3>
-                        <p>Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó.</p>
-                        <p class="precio">Desde <strong>$30.000</strong> al mes. Sin permanencia.</p>
+                        <h3 id="nfc-titulo">Reseñas en Google con un toque</h3>
+                        <p>Tus clientes acercan el celular al acrílico de la mesa o la caja y se abre la ventana para dejar su reseña. Quien no tenga NFC escanea el código QR.</p>
+                        <ul class="niveles" role="list">
+                            <li><b>Básico</b><small>Acrílico de sobremesa configurado</small><em>$19.990</em></li>
+                            <li><b>Plus</b><small>Acrílico y tarjeta NFC personalizada</small><em>$25.990</em></li>
+                            <li><b>5 mesas</b><small>Cinco acrílicos para un local chico</small><em>$69.990</em></li>
+                            <li><b>10 mesas</b><small>Diez acrílicos y una tarjeta para la caja</small><em>$119.990</em></li>
+                        </ul>
+                        <p class="precio">Seguimiento de reseñas, con respuesta y reporte: <strong>$9.990</strong> al mes.</p>
                     </div>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>
+                </article>
+            </div>
+            <ul class="carta" role="list">
+                <li id="p-encuentren">
+                    <h3>Que te encuentren</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$120.000</strong></p>
+                    <p class="carta-detalle">Ficha de Google ordenada, página de presentación, SEO local y kit de reseñas incluido.</p>
+                </li>
+                <li id="p-reserven">
+                    <h3>Que te reserven</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$250.000</strong></p>
+                    <p class="carta-detalle">Sitio completo para celular, carta o servicios, y WhatsApp con el mensaje ya escrito.</p>
+                </li>
+                <li>
+                    <h3>Agenda o sistema a medida</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$220.000</strong></p>
+                    <p class="carta-detalle">Reservas en línea, panel que tú administras y avisos automáticos.</p>
+                </li>
+                <li>
+                    <h3>Que te compren</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$400.000</strong></p>
+                    <p class="carta-detalle">Tienda online con pagos, catálogo y despacho.</p>
+                </li>
+                <li id="p-automatizar">
+                    <h3>Menos trabajo manual</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$120.000</strong></p>
+                    <p class="carta-detalle">Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA. Precio por cada flujo.</p>
+                </li>
+                <li>
+                    <h3>Acompañamiento mensual</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$30.000</strong> al mes</p>
+                    <p class="carta-detalle">Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó. Sin permanencia.</p>
                 </li>
             </ul>
             <p class="nota-servicios">Tu dominio y tu código quedan a tu nombre. Pagas 50% al partir y 50% al publicar; los proyectos sobre $250.000 se pueden pagar en hasta 3 cuotas.</p>
@@ -441,7 +433,7 @@
 
     <section id="cotizar" class="seccion contenedor" aria-labelledby="cotizar-titulo">
         <div class="seccion-cabeza">
-            <h2 id="cotizar-titulo">Arma tu proyecto</h2>
+            <h2 id="cotizar-titulo">Pide tu diagnóstico</h2>
             <p>Tres preguntas cortas para pedir tu diagnóstico. Al final te dejo el correo listo para enviar.</p>
         </div>
         <div class="cotizador">

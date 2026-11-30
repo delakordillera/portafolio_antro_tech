@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}delakordillera | Desarrollo web freelance en Santiago{% endblock %}</title>
-    <meta name="description" content="{% block descripcion %}Sitios web para negocios locales en Santiago: diseño, desarrollo, reservas por WhatsApp y presencia en Google.{% endblock %}">
+    <title>{% block titulo %}delakordillera | Webs, Google y automatizaciones para negocios en Chile{% endblock %}</title>
+    <meta name="description" content="{% block descripcion %}Webs, presencia en Google, reseñas con NFC y automatizaciones para negocios en Santiago. Diagnóstico gratis y precios publicados.{% endblock %}">
     <meta property="og:title" content="{% block og_titulo %}delakordillera | Desarrollo web freelance{% endblock %}">
     <meta property="og:description" content="{% block og_descripcion %}Sitios web para negocios locales: que los encuentren en Google y les escriban por WhatsApp.{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
@@ -20,7 +20,7 @@
     <link rel="canonical" href="{{ sitio_url }}{{ request.path }}">
     {% include 'main/_favicon.html' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <meta name="theme-color" content="#0B0C0A">
+    <meta name="theme-color" content="#12202A">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
     <script nonce="{{ request.nonce }}">
@@ -35,8 +35,8 @@
     <style>
         /* Tokens: sitio en negro cálido con acento dorado */
         :root {
-            --fondo: #0B0C0A; --superficie: #141612; --superficie-2: #1A1C17; --tinta: #F1EEE4; --texto: #C4C7BA; --tenue: #969A8B;
-            --linea: #262922; --acento: #C9A465; --acento-hover: #DDBE85; --acento-suave: #241F15; --oro: #C9A465;
+            --fondo: #12202A; --superficie: #182B36; --superficie-2: #1E3341; --tinta: #F1EEE4; --texto: #C3CDCC; --tenue: #9DAEB3;
+            --linea: #2B4150; --acento: #C9A465; --acento-hover: #DDBE85; --acento-suave: #2A3530; --oro: #C9A465;
             --sombra: 0 24px 48px -28px rgba(0, 0, 0, 0.9);
             --ancho: 1180px; --radio: 10px;
             color-scheme: dark;
@@ -94,14 +94,14 @@
         .boton-menu span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .boton-menu span + span { margin-top: 5px; }
         .boton-menu .lineas { display: grid; }
-        .menu-movil { position: fixed; inset: 0.6rem; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 1px solid rgba(201, 164, 101, 0.28); border-radius: 28px; background: #0B0C0A; color: #F1EEE4; z-index: 100; overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); opacity: 0; transform: translateY(-14px) scale(0.97); transform-origin: top right; transition: opacity .45s cubic-bezier(0.22, 1, 0.36, 1), transform .55s cubic-bezier(0.22, 1, 0.36, 1), display .55s allow-discrete, overlay .55s allow-discrete; }
+        .menu-movil { position: fixed; inset: 0.6rem; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 1px solid rgba(201, 164, 101, 0.28); border-radius: 28px; background: #12202A; color: #F1EEE4; z-index: 100; overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); opacity: 0; transform: translateY(-14px) scale(0.97); transform-origin: top right; transition: opacity .45s cubic-bezier(0.22, 1, 0.36, 1), transform .55s cubic-bezier(0.22, 1, 0.36, 1), display .55s allow-discrete, overlay .55s allow-discrete; }
         .menu-movil:popover-open { opacity: 1; transform: none; }
         @starting-style { .menu-movil:popover-open { opacity: 0; transform: translateY(-14px) scale(0.97); } }
         .menu-movil::backdrop { background: rgba(0, 0, 0, 0); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); transition: background-color .45s ease, backdrop-filter .45s ease, display .45s allow-discrete, overlay .45s allow-discrete; }
         .menu-movil:popover-open::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         @starting-style { .menu-movil:popover-open::backdrop { background: rgba(0, 0, 0, 0); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } }
         .menu-cuerpo { min-height: 100%; border-radius: inherit; overflow: hidden; display: flex; flex-direction: column; padding: 1rem 1.5rem 2rem; position: relative; isolation: isolate; }
-        .menu-cuerpo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 60% at 100% 0%, #17180F 0%, transparent 70%); }
+        .menu-cuerpo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 60% at 100% 0%, #1A3140 0%, transparent 70%); }
         .menu-sello { position: absolute; right: -18%; bottom: -6%; width: 85%; opacity: 0.06; z-index: -1; pointer-events: none; }
         .menu-arriba { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
         .menu-arriba .marca-logo { color: #C9A465; }
@@ -109,9 +109,9 @@
         .menu-cerrar svg { width: 20px; height: 20px; }
         .menu-lista { list-style: none; margin: auto 0; padding: 2rem 0; display: grid; gap: 0.25rem; }
         .menu-lista a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.25rem; border-radius: 14px; transition: color .3s ease, padding .4s cubic-bezier(0.22, 1, 0.36, 1); color: #F1EEE4; text-decoration: none; font-size: clamp(2.4rem, 11vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; border-bottom: 1px solid rgba(241, 238, 228, 0.12); }
-        .menu-lista a small { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: #A3A895; }
+        .menu-lista a small { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: #A4B4B8; }
         .menu-lista a:hover, .menu-lista a:focus-visible { color: #C9A465; padding-left: 0.75rem; }
-        .menu-pie { display: grid; gap: 0.75rem; color: #A3A895; }
+        .menu-pie { display: grid; gap: 0.75rem; color: #A4B4B8; }
         .menu-pie a { color: #F1EEE4; font-weight: 700; font-size: 1.15rem; }
         @media (prefers-reduced-motion: no-preference) {
             .menu-lista li { opacity: 0; translate: 0 18px; transition: opacity .55s ease, translate .7s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -142,13 +142,15 @@
         .enlace-boton:hover { border-color: var(--acento); color: var(--tinta); box-shadow: 0 14px 30px -20px var(--acento); text-decoration: none; }
         .enlace-boton:hover .flecha { background: var(--acento); color: var(--superficie); }
         .enlace-boton:hover .flecha svg { transform: translate(2px, -2px); }
+        .enlace-boton:not(.atras) .flecha { display: none; }
+        .enlace-boton:not(.atras) { padding-inline: 1.2rem; }
         .enlace-boton .red-logo { width: 20px; height: 20px; flex: none; margin-right: -0.35rem; }
         .enlace-boton.atras { padding: 0.35rem 1.2rem 0.35rem 0.4rem; }
         .enlace-boton.atras:hover .flecha svg { transform: translateX(-3px); }
         .enlace-boton.claro { background: transparent; border-color: rgba(241, 238, 228, 0.28); color: #F1EEE4; }
-        .enlace-boton.claro .flecha { background: #F1EEE4; color: #0B0C0A; }
+        .enlace-boton.claro .flecha { background: #F1EEE4; color: #12202A; }
         .enlace-boton.claro:hover { border-color: #C9A465; color: #F1EEE4; box-shadow: 0 14px 30px -20px #C9A465; }
-        .enlace-boton.claro:hover .flecha { background: #C9A465; color: #0B0C0A; }
+        .enlace-boton.claro:hover .flecha { background: #C9A465; color: #12202A; }
         /* Enlace en texto: línea tenue que se completa en dorado al pasar */
         .enlace-linea { text-decoration: none; background-image: linear-gradient(var(--acento), var(--acento)), linear-gradient(color-mix(in oklab, currentColor 30%, transparent), color-mix(in oklab, currentColor 30%, transparent)); background-size: 0% 2px, 100% 1px; background-position: 0 100%, 0 100%; background-repeat: no-repeat; padding-bottom: 2px; transition: background-size .4s cubic-bezier(0.2, 0.8, 0.2, 1), color .2s ease; }
         .enlace-linea:hover { background-size: 100% 2px, 100% 1px; text-decoration: none; }
@@ -160,7 +162,7 @@
         .lamina-movil { position: absolute; right: clamp(0.75rem, 3vw, 2.25rem); bottom: clamp(-1.5rem, -2vw, -0.5rem); width: clamp(84px, 17%, 170px); border-radius: 14px; overflow: hidden; border: 3px solid var(--superficie); box-shadow: var(--sombra); background: #fff; }
         .lamina-movil img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
 
-        .contacto { background: #0B0C0A; color: #DAD6C8; position: relative; overflow: hidden; }
+        .contacto { background: #12202A; color: #DAD6C8; position: relative; overflow: hidden; }
         .contacto-cuerpo { padding-top: clamp(9rem, 18vw, 15rem); padding-bottom: 1.5rem; position: relative; z-index: 1; }
         .contacto-paisaje { position: absolute; left: 0; right: 0; top: 0; height: clamp(260px, 27vw, 400px); z-index: 0; pointer-events: none; background: url("{% static 'main/contacto-volcan.webp' %}") center bottom / cover no-repeat; opacity: 0.7; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
         @supports (animation-timeline: view()) {
@@ -179,21 +181,21 @@
         .contacto-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
         .contacto-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34rem; margin-top: 1.25rem; }
         .contacto-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-        .boton-correo { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; background: #C9A465; color: #0B0C0A !important; font-weight: 800; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(201, 164, 101, 0.9); transition: transform .25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color .25s ease, box-shadow .25s ease; }
+        .boton-correo { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; background: #C9A465; color: #12202A !important; font-weight: 800; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(201, 164, 101, 0.9); transition: transform .25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color .25s ease, box-shadow .25s ease; }
         .boton-correo svg { width: 20px; height: 20px; }
         .boton-correo:hover { background: #D8B877; transform: translateY(-2px); box-shadow: 0 22px 46px -18px rgba(201, 164, 101, 1); text-decoration: none; }
         .correo-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 2rem; }
         .correo-grande { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; --acento: #C9A465; }
-        .boton-copiar { font: inherit; font-size: 0.95rem; font-weight: 600; color: #FFFFFF; background: transparent; border: 1px solid #3A3D33; border-radius: 999px; min-height: 44px; padding: 0 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; }
+        .boton-copiar { font: inherit; font-size: 0.95rem; font-weight: 600; color: #FFFFFF; background: transparent; border: 1px solid #36505F; border-radius: 999px; min-height: 44px; padding: 0 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; }
         .boton-copiar:hover { border-color: #C9A465; }
         .boton-copiar svg { width: 17px; height: 17px; }
-        .contacto-tarjeta { background: rgba(20, 22, 18, 0.7); border: 1px solid rgba(201, 164, 101, 0.3); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.25rem); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .contacto-tarjeta { background: rgba(24, 43, 54, 0.7); border: 1px solid rgba(201, 164, 101, 0.3); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.25rem); }
         .contacto-tarjeta h3 { color: #C9A465; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
         .contacto-lista { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
         .contacto-lista li { display: flex; align-items: center; gap: 0.8rem; color: #F1EEE4; font-weight: 600; font-size: 1.05rem; }
         .check { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(201, 164, 101, 0.16); color: #C9A465; }
         .check svg { width: 15px; height: 15px; }
-        .contacto-nota { margin: 1.25rem 0 0; font-size: 0.95rem; color: #A9AD9C !important; }
+        .contacto-nota { margin: 1.25rem 0 0; font-size: 0.95rem; color: #A4B4B8 !important; }
         .contacto-redes { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(241, 238, 228, 0.12); }
         .pie { margin-top: clamp(4rem, 8vw, 6rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid rgba(241, 238, 228, 0.1); }
         .pie-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
@@ -201,7 +203,7 @@
         .pie-marca img { width: 34px; height: auto; transition: transform .4s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .pie-marca:hover { text-decoration: none; }
         .pie-marca:hover img { transform: rotate(-8deg); }
-        .pie-marca-col p { margin: 1rem 0 1.25rem; max-width: 30ch; color: #969A8B !important; font-size: 0.98rem; }
+        .pie-marca-col p { margin: 1rem 0 1.25rem; max-width: 30ch; color: #9DAEB3 !important; font-size: 0.98rem; }
         .estado { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem 0.45rem 0.75rem; border-radius: 999px; background: rgba(127, 208, 138, 0.08); border: 1px solid rgba(127, 208, 138, 0.25); color: #BFE6C5 !important; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: background-color .25s ease, border-color .25s ease; }
         .estado:hover { background: rgba(127, 208, 138, 0.14); border-color: rgba(127, 208, 138, 0.45); text-decoration: none; }
         .punto { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #7FD08A; flex: none; }
@@ -210,14 +212,14 @@
         }
         .pie-col h3 { color: #F1EEE4; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; margin-bottom: 1rem; }
         .pie-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
-        .pie-col a { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; color: #969A8B !important; font-weight: 500; text-decoration: none; transition: color .2s ease, translate .3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .pie-col a { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; color: #9DAEB3 !important; font-weight: 500; text-decoration: none; transition: color .2s ease, translate .3s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .pie-col a:hover { color: #F1EEE4 !important; translate: 3px 0; text-decoration: none; }
         .pie-col .externo { width: 14px; height: 14px; opacity: 0.6; }
         .pie-final { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: 1.25rem 0 0.5rem; border-top: 1px solid rgba(241, 238, 228, 0.1); }
-        .pie-final p { margin: 0; color: #7E8275 !important; font-size: 0.88rem; }
+        .pie-final p { margin: 0; color: #7D9096 !important; font-size: 0.88rem; }
         .pie-redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5rem; }
-        .pie-redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(241, 238, 228, 0.12); color: #969A8B !important; transition: color .25s ease, border-color .25s ease, background-color .25s ease; }
-        .pie-redes a:hover { color: #0B0C0A !important; background: #C9A465; border-color: #C9A465; }
+        .pie-redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(241, 238, 228, 0.12); color: #9DAEB3 !important; transition: color .25s ease, border-color .25s ease, background-color .25s ease; }
+        .pie-redes a:hover { color: #12202A !important; background: #C9A465; border-color: #C9A465; }
         .pie-redes .red-logo { width: 18px; height: 18px; }
         @media (max-width: 860px) {
             .pie-grid { grid-template-columns: 1fr 1fr; }
@@ -225,10 +227,10 @@
         }
 
         /* Burbuja flotante de contacto */
-        .cta-flotante { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 60; display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.45rem; border-radius: 999px; background: #0B0C0A; color: #F1EEE4; font-weight: 800; text-decoration: none; border: 1px solid rgba(201, 164, 101, 0.55); box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(201, 164, 101, 0.08); opacity: 0; translate: 0 16px; scale: 0.96; pointer-events: none; transition: opacity .35s ease, translate .45s cubic-bezier(0.2, 0.8, 0.2, 1), scale .45s cubic-bezier(0.2, 0.8, 0.2, 1), background-color .25s ease; }
+        .cta-flotante { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 60; display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.45rem; border-radius: 999px; background: #12202A; color: #F1EEE4; font-weight: 800; text-decoration: none; border: 1px solid rgba(201, 164, 101, 0.55); box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(201, 164, 101, 0.08); opacity: 0; translate: 0 16px; scale: 0.96; pointer-events: none; transition: opacity .35s ease, translate .45s cubic-bezier(0.2, 0.8, 0.2, 1), scale .45s cubic-bezier(0.2, 0.8, 0.2, 1), background-color .25s ease; }
         .cta-flotante.ver { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
-        .cta-flotante:hover { background: #141612; color: #FFFFFF; text-decoration: none; }
-        .cta-icono { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #C9A465; color: #0B0C0A; flex: none; }
+        .cta-flotante:hover { background: #182B36; color: #FFFFFF; text-decoration: none; }
+        .cta-icono { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #C9A465; color: #12202A; flex: none; }
         .cta-icono svg { width: 20px; height: 20px; }
         @media (prefers-reduced-motion: no-preference) {
             .cta-flotante.ver .cta-icono::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #C9A465; animation: latido 2.4s ease-out 3; }
@@ -252,7 +254,6 @@
 </head>
 <body>
     <a class="saltar" href="#main">Saltar al contenido</a>
-    <div class="progreso" aria-hidden="true"></div>
     <header class="barra">
         <nav class="nav contenedor" aria-label="Navegación principal">
             <a class="marca" href="/" aria-label="Ir al inicio">
@@ -284,14 +285,14 @@
                 {% with correo=perfil.correo|default:'delakordillera@proton.me' %}
                 <div class="contacto-grid">
                     <div class="contacto-texto">
-                        <h2 id="contacto-titulo">¿Tu negocio necesita un sitio?</h2>
-                        <p class="contacto-lead">Escríbeme hoy. Te respondo con una propuesta concreta para tu negocio, sin compromiso.</p>
+                        <h2 id="contacto-titulo">¿Por dónde empezamos?</h2>
+                        <p class="contacto-lead">Cuéntame qué vendes y cómo te contactan hoy. En 20 minutos te digo qué haría primero, y si no necesitas nada de lo que hago, también te lo digo.</p>
                         <div class="contacto-acciones">
-                            <a class="boton-correo" href="mailto:{{ correo }}?subject=Quiero%20un%20sitio%20para%20mi%20negocio">
+                            <a class="boton-correo" href="mailto:{{ correo }}?subject=Quiero%20un%20diagn%C3%B3stico%20para%20mi%20negocio">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                                 Escribirme un correo
                             </a>
-                            <a class="enlace-boton claro" href="/#cotizar">Armar mi proyecto<span class="flecha" aria-hidden="true">{% include 'main/_flecha.html' %}</span></a>
+                            <a class="enlace-boton claro" href="/#cotizar">Pedir diagnóstico</a>
                         </div>
                         <div class="correo-fila">
                             <a class="correo-grande enlace-linea" href="mailto:{{ correo }}">{{ correo }}</a>
@@ -302,7 +303,7 @@
                         </div>
                     </div>
                     <div class="contacto-tarjeta">
-                        <h3>Para cotizar, cuéntame</h3>
+                        <h3>Para el diagnóstico, cuéntame</h3>
                         <ul class="contacto-lista">
                             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Qué vendes y a quién</li>
                             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Cómo te contactan hoy tus clientes</li>
