@@ -91,7 +91,7 @@ def _preparar(proyectos):
 def _visibles():
     # Destacado primero, luego trabajos para clientes (con sitio en producción).
     proyectos = sorted(
-        Proyecto.objects.filter(visible=True).exclude(titulo='Red de Apoyo Mutuo'),
+        Proyecto.objects.filter(visible=True),
         key=lambda p: (not p.destacado, not p.url_produccion, p.id),
     )
     return _preparar(proyectos)
