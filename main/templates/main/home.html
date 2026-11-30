@@ -84,20 +84,56 @@
         .niveles em { font-style: normal; color: var(--s-oro); font-weight: 800; font-variant-numeric: tabular-nums; }
         .nfc-foto { width: 100%; max-width: 22rem; height: auto; margin: 0 auto 0.5rem; border-radius: 14px; position: relative; }
         .foco-grande:has(.nfc-foto) h3 { margin-top: 0.5rem; }
-        .nfc-grupo { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-        .foco.nfc { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem 2.5rem; align-items: center; padding: clamp(1.25rem, 3vw, 2.25rem); }
-        .foco.nfc h3 { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-        .foco.nfc p { color: var(--s-texto); }
-        .carta { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-        .carta li { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; align-items: baseline; column-gap: 0.75rem; padding: 1.35rem 0; border-bottom: 1px solid var(--s-linea); scroll-margin-top: 6rem; }
-        .carta li:first-child { border-top: 1px solid var(--s-linea); }
-        .carta h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); }
-        .carta-puntos { align-self: baseline; border-bottom: 2px dotted color-mix(in oklab, var(--s-oro) 45%, transparent); height: 0.9em; }
-        .carta-precio { margin: 0; color: var(--s-tenue); font-size: 0.95rem; white-space: nowrap; }
-        .carta-precio strong { color: var(--s-oro); font-size: 1.2rem; font-weight: 800; }
-        .carta-detalle { grid-column: 1 / -1; margin: 0.4rem 0 0; color: var(--s-texto); max-width: 60ch; }
-        @media (max-width: 760px) { .foco.nfc { grid-template-columns: 1fr; } .nfc-foto { max-width: 18rem; } }
-        @media (max-width: 560px) { .carta li { grid-template-columns: minmax(0, 1fr); } .carta-puntos { display: none; } .carta-precio { margin-top: 0.25rem; } }
+        /* Planes de webs: una sola pieza dividida en tres columnas */
+        .planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--s-linea); border-radius: 22px; overflow: hidden; background: var(--s-superficie); }
+        .plan.foco { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: clamp(1.5rem, 2.6vw, 2.25rem); border: 0; border-radius: 0; background: transparent; }
+        .plan + .plan { border-left: 1px solid var(--s-linea); }
+        .plan-principal { background: #1E3341 !important; }
+        .plan .plan-nota { position: absolute; left: 0; right: 0; bottom: 1.1rem; margin: 0; text-align: center; font-size: 0.95rem; }
+        .planes .plan.foco { padding-bottom: 3.6rem; }
+        .plan .plan-nota a { color: var(--s-oro); }
+        .plan h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.6rem); }
+        .plan .plan-para { margin: 0.5rem 0 1.5rem; color: var(--s-texto); min-height: 3.2em; }
+        .plan .plan-precio { margin: 0 0 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--s-linea); color: var(--s-tenue); }
+        .plan-precio strong { display: block; color: var(--s-tinta); font-size: clamp(2rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+        .plan-incluye { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0.75rem; }
+        .plan-incluye li { display: grid; grid-template-columns: 20px 1fr; gap: 0.7rem; color: var(--s-texto); line-height: 1.45; }
+        .plan .plan-incluye svg { width: 20px; height: 20px; margin: 0.15em 0 0; color: var(--s-oro); }
+        .plan-cta { margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 999px; border: 1px solid rgba(241, 238, 228, 0.3); color: #F1EEE4 !important; font-weight: 700; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+        .plan-cta:hover { border-color: #C9A465; text-decoration: none; }
+        .plan-principal .plan-cta { background: #C9A465; border-color: #C9A465; color: #12202A !important; }
+        .plan-principal .plan-cta:hover { background: #DDBE85; border-color: #DDBE85; }
+        .plan[id], .extras li[id], .kit { scroll-margin-top: 6rem; }
+
+        /* Servicios a medida: tres columnas sin caja */
+        .extras { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+        .extras li { padding-top: 1.25rem; border-top: 1px solid var(--s-linea); display: flex; flex-direction: column; }
+        .extras h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+        .extras p { color: var(--s-texto); margin: 0 0 0.75rem; }
+        .extras-precio { margin-top: auto !important; color: var(--s-tenue) !important; }
+        .extras-precio strong { color: var(--s-oro); font-weight: 800; font-size: 1.1rem; }
+
+        /* Kit de reseñas: panel claro del mismo tono que la foto del producto */
+        .kit { margin-top: clamp(3.5rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); background: #F8F8F7; color: #2A3640; border-radius: 26px; padding: clamp(1.5rem, 4vw, 3.5rem); }
+        .kit-foto { width: 100%; max-width: 420px; justify-self: center; }
+        .kit h3 { color: #12202A; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; margin: 0 0 0.75rem; }
+        .kit-lead { color: #3D4A54; font-size: 1.1rem; }
+        .kit-pasos { margin: 1.5rem 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 0.6rem; }
+        .kit-pasos li { counter-increment: paso; display: grid; grid-template-columns: 28px 1fr; gap: 0.75rem; align-items: baseline; color: #2A3640; }
+        .kit-pasos li::before { content: counter(paso); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #12202A; color: #F1EEE4; font-weight: 700; font-size: 0.85rem; }
+        .kit-tabla { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 1rem; }
+        .kit-tabla th, .kit-tabla td { padding: 0.8rem 0.5rem 0.8rem 0; border-bottom: 1px solid #DCE1E3; text-align: left; vertical-align: baseline; }
+        .kit-tabla tr:first-child th, .kit-tabla tr:first-child td { border-top: 1px solid #DCE1E3; }
+        .kit-tabla th { color: #12202A; font-weight: 700; white-space: nowrap; }
+        .kit-tabla td { color: #4A5862; }
+        .kit-tabla td:last-child { text-align: right; color: #12202A; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; }
+        .kit-nota { color: #4A5862; font-size: 0.95rem; }
+        .kit-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.75rem; border-radius: 999px; background: #12202A; color: #F1EEE4 !important; font-weight: 700; text-decoration: none; }
+        .kit-cta:hover { background: #1E3341; text-decoration: none; }
+        .kit :focus-visible { outline-color: #12202A; }
+        .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        @media (max-width: 960px) { .planes { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1px solid var(--s-linea); } .plan .plan-para { min-height: 0; } .extras { grid-template-columns: 1fr; } .kit { grid-template-columns: 1fr; } .kit-foto { max-width: 300px; } }
+        @media (max-width: 480px) { .kit-tabla td:nth-child(2) { display: none; } }
         .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
         @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
         .seccion-cabeza { margin-bottom: 3rem; max-width: 44rem; }
@@ -338,8 +374,8 @@
         <ul class="fugas" role="list">
             <li><a class="fuga" href="#p-encuentren"><strong>No apareces cuando te buscan en Google</strong><span>Que te encuentren</span></a></li>
             <li><a class="fuga" href="#p-reserven"><strong>Te encuentran, pero no te escriben ni reservan</strong><span>Que te reserven</span></a></li>
-            <li><a class="fuga" href="#p-nfc"><strong>Tus clientes salen contentos, pero casi nadie deja reseña</strong><span>Reseñas con un toque</span></a></li>
-            <li><a class="fuga" href="#p-automatizar"><strong>Pierdes horas respondiendo lo mismo o anotando a mano</strong><span>Menos trabajo manual</span></a></li>
+            <li><a class="fuga" href="#p-nfc"><strong>Tus clientes salen contentos, pero casi nadie deja reseña</strong><span>Kit de reseñas</span></a></li>
+            <li><a class="fuga" href="#p-automatizar"><strong>Pierdes horas respondiendo lo mismo o anotando a mano</strong><span>Automatizaciones</span></a></li>
         </ul>
     </section>
 
@@ -385,48 +421,75 @@
                 <h2 id="servicios-titulo">Servicios y precios</h2>
                 <p>Precios de referencia en pesos chilenos. Cada proyecto parte con un diagnóstico, y si no necesitas un sitio nuevo, te lo digo.</p>
             </div>
-            <div class="nfc-grupo" data-foco>
-                <article class="foco nfc" id="p-nfc" aria-labelledby="nfc-titulo">
-                    <img class="nfc-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 760px) 80vw, 360px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
-                    <div>
-                        <h3 id="nfc-titulo">Reseñas en Google con un toque</h3>
-                        <p>Tus clientes acercan el celular al acrílico de la mesa o la caja y se abre la ventana para dejar su reseña. Quien no tenga NFC escanea el código QR.</p>
-                        <ul class="niveles" role="list">
-                            <li><b>Básico</b><small>Acrílico de sobremesa configurado</small><em>$19.990</em></li>
-                            <li><b>Plus</b><small>Acrílico y tarjeta NFC personalizada</small><em>$25.990</em></li>
-                            <li><b>5 mesas</b><small>Cinco acrílicos para un local chico</small><em>$69.990</em></li>
-                            <li><b>10 mesas</b><small>Diez acrílicos y una tarjeta para la caja</small><em>$119.990</em></li>
-                        </ul>
-                        <p class="precio">Seguimiento de reseñas, con respuesta y reporte: <strong>$9.990</strong> al mes.</p>
-                    </div>
+            <div class="planes" data-foco>
+                <article class="plan foco" id="p-encuentren" aria-labelledby="p-encuentren-t">
+                    <h3 id="p-encuentren-t">Que te encuentren</h3>
+                    <p class="plan-para">Para negocios que la gente no encuentra en Google ni en Maps.</p>
+                    <p class="plan-precio"><span>desde</span> <strong>$120.000</strong></p>
+                    <ul class="plan-incluye" role="list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ficha de Google ordenada: fotos, horarios y categorías</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Página de presentación con tus datos y ubicación</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>SEO local y datos estructurados para Google</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kit de reseñas NFC básico incluido</li>
+                    </ul>
+                    <a class="plan-cta" href="#cotizar">Pedir diagnóstico</a>
+                </article>
+                <article class="plan foco plan-principal" id="p-reserven" aria-labelledby="p-reserven-t">
+                    <h3 id="p-reserven-t">Que te reserven</h3>
+                    <p class="plan-para">Para negocios que reciben visitas, pero pocos mensajes o reservas.</p>
+                    <p class="plan-precio"><span>desde</span> <strong>$250.000</strong></p>
+                    <ul class="plan-incluye" role="list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sitio completo pensado primero para el celular</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Carta o servicios fáciles de actualizar</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botones de WhatsApp con el mensaje ya escrito</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ficha de Google y SEO local</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Revisión de resultados a los 30 días</li>
+                    </ul>
+                    <a class="plan-cta" href="#cotizar">Pedir diagnóstico</a>
+                    <p class="plan-nota"><a href="{% url 'proyecto' 'la-otra-estacion' %}">Así trabajé La Otra Estación</a></p>
+                </article>
+                <article class="plan foco" id="p-compren" aria-labelledby="p-compren-t">
+                    <h3 id="p-compren-t">Que te compren</h3>
+                    <p class="plan-para">Para negocios que quieren vender sus productos en línea.</p>
+                    <p class="plan-precio"><span>desde</span> <strong>$400.000</strong></p>
+                    <ul class="plan-incluye" role="list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tienda en Shopify o hecha a medida</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pagos y opciones de despacho configurados</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Catálogo cargado con tus productos</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ficha de Google y SEO local</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Revisión de resultados a los 30 días</li>
+                    </ul>
+                    <a class="plan-cta" href="#cotizar">Pedir diagnóstico</a>
                 </article>
             </div>
-            <ul class="carta" role="list">
-                <li id="p-encuentren">
-                    <h3>Que te encuentren</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$120.000</strong></p>
-                    <p class="carta-detalle">Ficha de Google ordenada, página de presentación, SEO local y kit de reseñas incluido.</p>
-                </li>
-                <li id="p-reserven">
-                    <h3>Que te reserven</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$250.000</strong></p>
-                    <p class="carta-detalle">Sitio completo para celular, carta o servicios, y WhatsApp con el mensaje ya escrito.</p>
-                </li>
-                <li>
-                    <h3>Agenda o sistema a medida</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$220.000</strong></p>
-                    <p class="carta-detalle">Reservas en línea, panel que tú administras y avisos automáticos.</p>
-                </li>
-                <li>
-                    <h3>Que te compren</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$400.000</strong></p>
-                    <p class="carta-detalle">Tienda online con pagos, catálogo y despacho.</p>
-                </li>
-                <li id="p-automatizar">
-                    <h3>Menos trabajo manual</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$120.000</strong></p>
-                    <p class="carta-detalle">Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA. Precio por cada flujo.</p>
-                </li>
-                <li>
-                    <h3>Acompañamiento mensual</h3><span class="carta-puntos" aria-hidden="true"></span><p class="carta-precio">desde <strong>$30.000</strong> al mes</p>
-                    <p class="carta-detalle">Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó. Sin permanencia.</p>
-                </li>
+            <ul class="extras" role="list">
+                <li id="p-sistema"><h3>Agenda o sistema a medida</h3><p>Reservas en línea, panel que tú administras y avisos automáticos, como el de Franco Álvarez.</p><p class="extras-precio">desde <strong>$220.000</strong></p></li>
+                <li id="p-automatizar"><h3>Automatizaciones</h3><p>Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA.</p><p class="extras-precio">desde <strong>$120.000</strong> por flujo</p></li>
+                <li id="p-mensual"><h3>Acompañamiento mensual</h3><p>Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó. Sin permanencia.</p><p class="extras-precio">desde <strong>$30.000</strong> al mes</p></li>
             </ul>
+            <section class="kit" id="p-nfc" aria-labelledby="kit-titulo">
+                <img class="kit-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 860px) 70vw, 420px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
+                <div class="kit-texto">
+                    <h3 id="kit-titulo">Kit de reseñas en Google</h3>
+                    <p class="kit-lead">Un acrílico para la mesa o la caja con chip NFC y código QR. Tu cliente lo usa antes de irse, mientras todavía se acuerda de cómo lo atendiste.</p>
+                    <ol class="kit-pasos">
+                        <li>Acerca el celular al acrílico o escanea el código</li>
+                        <li>Se abre tu ficha de Google en la ventana de reseña</li>
+                        <li>Elige las estrellas y escribe, sin descargar nada</li>
+                    </ol>
+                    <table class="kit-tabla">
+                        <caption class="visualmente-oculto">Precios del kit de reseñas</caption>
+                        <tbody>
+                            <tr><th scope="row">Básico</th><td>1 acrílico de sobremesa configurado</td><td>$19.990</td></tr>
+                            <tr><th scope="row">Plus</th><td>Acrílico y tarjeta NFC personalizada</td><td>$25.990</td></tr>
+                            <tr><th scope="row">5 mesas</th><td>5 acrílicos para un local chico</td><td>$69.990</td></tr>
+                            <tr><th scope="row">10 mesas</th><td>10 acrílicos y una tarjeta para la caja</td><td>$119.990</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="kit-nota">Seguimiento de reseñas, con respuesta y reporte mensual: $9.990 al mes.</p>
+                    <a class="kit-cta" href="mailto:{{ perfil.correo|default:'delakordillera@proton.me' }}?subject=Kit%20de%20rese%C3%B1as%20NFC">Pedir mi kit</a>
+                </div>
+            </section>
             <p class="nota-servicios">Tu dominio y tu código quedan a tu nombre. Pagas 50% al partir y 50% al publicar; los proyectos sobre $250.000 se pueden pagar en hasta 3 cuotas.</p>
         </div>
     </section>
