@@ -94,7 +94,7 @@
         .niveles b { color: var(--s-tinta); font-weight: 700; }
         .niveles small { color: var(--s-tenue); font-size: 0.88rem; line-height: 1.35; }
         .niveles em { font-style: normal; color: var(--s-oro); font-weight: 800; font-variant-numeric: tabular-nums; }
-        .nfc-foto { width: 100%; max-width: 30rem; height: auto; margin: -0.5rem auto 0; position: relative; }
+        .nfc-foto { width: 100%; max-width: 22rem; height: auto; margin: 0 auto 0.5rem; border-radius: 14px; position: relative; }
         .foco-grande:has(.nfc-foto) h3 { margin-top: 0.5rem; }
         .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
         @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
@@ -386,12 +386,12 @@
             </div>
             <ul class="bento" data-foco>
                 <li class="foco foco-grande" id="p-nfc">
-                    <img class="nfc-foto" src="{% static 'main/nfc/kit-resenas.webp' %}" srcset="{% static 'main/nfc/kit-resenas-640.webp' %} 646w, {% static 'main/nfc/kit-resenas.webp' %} 970w" sizes="(max-width: 960px) 90vw, 560px" alt="Acrílico de mesa y tarjeta NFC para pedir reseñas en Google, con espacio para el logo del negocio" width="970" height="810" loading="lazy" decoding="async">
+                    <img class="nfc-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 600px) 80vw, 352px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
                     <h3>Reseñas en Google con un toque</h3>
                     <p>Tus clientes acercan el celular al acrílico de la mesa o la caja y llegan directo a dejar su reseña. Sin apps y con código QR de respaldo para cualquier teléfono.</p>
                     <ul class="niveles" role="list">
                         <li><b>Básico</b><small>Acrílico de sobremesa configurado</small><em>$19.990</em></li>
-                        <li><b>Plus</b><small>Acrílico y tarjeta personalizada con tu logo</small><em>$25.990</em></li>
+                        <li><b>Plus</b><small>Acrílico y tarjeta NFC personalizada</small><em>$25.990</em></li>
                         <li><b>5 mesas</b><small>Cinco acrílicos para un local chico</small><em>$69.990</em></li>
                         <li><b>10 mesas</b><small>Diez acrílicos y una tarjeta para la caja</small><em>$119.990</em></li>
                     </ul>
@@ -549,7 +549,6 @@
                     <div id="b-caso"></div>
                     <div class="boleta-acciones">
                         <a class="boton boton-lleno" id="b-enviar" href="mailto:{{ perfil.correo|default:'delakordillera@proton.me' }}" aria-disabled="true">Enviar consulta por correo</a>
-                        <button class="boton boton-borde" type="button" id="b-copiar" disabled>Copiar resumen</button>
                     </div>
                 </div>
             </aside>
@@ -700,7 +699,6 @@
         var atras = document.getElementById('paso-atras');
         var siguiente = document.getElementById('paso-siguiente');
         var enviar = document.getElementById('b-enviar');
-        var copiar = document.getElementById('b-copiar');
         var correo = enviar.getAttribute('href').replace('mailto:', '');
         var actual = 0;
         var ultimoCaso = null;
@@ -758,11 +756,9 @@
                 var cuerpo = 'Hola, me interesa un diagnóstico para mi negocio.\n\n' + lineas.join('\n') + '\n\nMi teléfono o forma de contacto: ';
                 enviar.href = 'mailto:' + correo + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
                 enviar.removeAttribute('aria-disabled');
-                copiar.disabled = false;
             } else {
                 enviar.href = 'mailto:' + correo;
                 enviar.setAttribute('aria-disabled', 'true');
-                copiar.disabled = true;
             }
             siguiente.disabled = !puedeAvanzar();
         }
@@ -788,10 +784,6 @@
 
         siguiente.addEventListener('click', function () { if (puedeAvanzar()) irA(actual + 1); });
         atras.addEventListener('click', function () { irA(actual - 1); });
-        copiar.addEventListener('click', function () {
-            var texto = resumenTexto().join('\n');
-            if (navigator.clipboard) navigator.clipboard.writeText(texto).then(function () { if (window.mostrarAviso) window.mostrarAviso('Resumen copiado'); });
-        });
         form.addEventListener('change', actualizar);
         form.addEventListener('input', actualizar);
         form.addEventListener('submit', function (e) { e.preventDefault(); });
