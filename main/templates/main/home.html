@@ -113,27 +113,62 @@
         .extras-precio { margin-top: auto !important; color: var(--s-tenue) !important; }
         .extras-precio strong { color: var(--s-oro); font-weight: 800; font-size: 1.1rem; }
 
-        /* Kit de reseñas: panel claro del mismo tono que la foto del producto */
-        .kit { margin-top: clamp(3.5rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); background: #F8F8F7; color: #2A3640; border-radius: 26px; padding: clamp(1.5rem, 4vw, 3.5rem); }
-        .kit-foto { width: 100%; max-width: 420px; justify-self: center; }
+        /* Kit de reseñas: panel claro del mismo tono que la foto, con demostración y selector */
+        .kit { margin-top: clamp(3.5rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); background: #F8F8F7; color: #2A3640; border-radius: 26px; padding: clamp(1.25rem, 4vw, 3.5rem); }
+        .kit-escena { position: relative; max-width: 460px; width: 100%; justify-self: center; }
+        .kit-foto { width: 100%; }
+        .kit-celular { position: absolute; width: 40%; aspect-ratio: 9 / 18.5; right: -4%; bottom: 4%; border-radius: 26px; background: #12202A; padding: 7px; box-shadow: 0 30px 50px -24px rgba(18, 32, 42, 0.55); opacity: 0; transform: translate(30%, 25%) rotate(10deg); transition: transform .9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity .4s ease; pointer-events: none; }
+        .kit-pantalla { height: 100%; border-radius: 20px; background: #FFFFFF; padding: 14% 9% 9%; display: flex; flex-direction: column; gap: 0.55rem; overflow: hidden; }
+        .kit-pantalla p { margin: 0; }
+        .kit-negocio { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; line-height: 1.2; color: #12202A; }
+        .kit-negocio small { display: block; color: #5B6770; font-size: 0.66rem; }
+        .kit-avatar { width: 22px; height: 22px; border-radius: 50%; background: #DCE1E3; flex: none; }
+        .kit-estrellas { display: flex; justify-content: space-between; margin-top: 0.4rem; }
+        .estrella { width: 19%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; color: #C9CED1; transition: color .15s ease, transform .15s ease; }
+        .estrella svg { width: 100%; height: 100%; fill: currentColor; }
+        .estrella.activa { color: #E3A62F; }
+        .estrella:hover { transform: scale(1.12); }
+        .estrella:focus-visible { outline: 2px solid #12202A; outline-offset: 1px; border-radius: 4px; }
+        .kit-gracias { min-height: 1.1em; font-size: 0.7rem; color: #2E7D4F; font-weight: 700; }
+        .kit-linea { display: block; height: 6px; border-radius: 3px; background: #EEF1F2; }
+        .kit-linea.corta { width: 60%; }
+        .kit-publicar { margin-top: auto; align-self: flex-end; font-size: 0.66rem; font-weight: 700; color: #FFFFFF; background: #12202A; border-radius: 999px; padding: 0.3rem 0.8rem; }
+        .kit-ondas { position: absolute; left: 50%; top: 56%; width: 1px; height: 1px; pointer-events: none; }
+        .kit-ondas i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 2px solid #C9A465; opacity: 0; }
+        .kit-escena[data-estado="cerca"] .kit-celular, .kit-escena[data-estado="leido"] .kit-celular, .kit-escena[data-estado="listo"] .kit-celular { opacity: 1; transform: translate(0, 0) rotate(-5deg); pointer-events: auto; }
+        .kit-escena[data-estado="leido"] .kit-ondas i { animation: onda 1.2s ease-out 2; }
+        .kit-escena[data-estado="leido"] .kit-ondas i:nth-child(2) { animation-delay: .2s; }
+        .kit-escena[data-estado="leido"] .kit-ondas i:nth-child(3) { animation-delay: .4s; }
+        @keyframes onda { from { opacity: 0.9; scale: 0.4; } to { opacity: 0; scale: 1.6; } }
+        .kit-probar { position: absolute; left: 50%; bottom: -0.5rem; translate: -50% 0; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 0; background: #12202A; color: #F1EEE4; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 14px 30px -16px rgba(18, 32, 42, 0.7); }
+        .kit-probar:hover { background: #1E3341; }
+        .kit-probar:focus-visible { outline: 3px solid #C9A465; outline-offset: 3px; }
+        html:not(.js) .kit-probar, html:not(.js) .kit-celular { display: none; }
         .kit h3 { color: #12202A; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; margin: 0 0 0.75rem; }
-        .kit-lead { color: #3D4A54; font-size: 1.1rem; }
-        .kit-pasos { margin: 1.5rem 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 0.6rem; }
-        .kit-pasos li { counter-increment: paso; display: grid; grid-template-columns: 28px 1fr; gap: 0.75rem; align-items: baseline; color: #2A3640; }
-        .kit-pasos li::before { content: counter(paso); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #12202A; color: #F1EEE4; font-weight: 700; font-size: 0.85rem; }
-        .kit-tabla { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 1rem; }
-        .kit-tabla th, .kit-tabla td { padding: 0.8rem 0.5rem 0.8rem 0; border-bottom: 1px solid #DCE1E3; text-align: left; vertical-align: baseline; }
-        .kit-tabla tr:first-child th, .kit-tabla tr:first-child td { border-top: 1px solid #DCE1E3; }
-        .kit-tabla th { color: #12202A; font-weight: 700; white-space: nowrap; }
-        .kit-tabla td { color: #4A5862; }
-        .kit-tabla td:last-child { text-align: right; color: #12202A; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; }
-        .kit-nota { color: #4A5862; font-size: 0.95rem; }
+        .kit .kit-lead { color: #3D4A54; font-size: 1.08rem; }
+        .kit-opciones { border: 0; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .kit-opciones legend { padding: 0; margin-bottom: 0.75rem; color: #12202A; font-weight: 700; }
+        .kit-opcion { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; padding: 0.9rem 1rem; border: 1.5px solid #DCE1E3; border-radius: 14px; background: #FFFFFF; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+        .kit-opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+        .kit-opcion b { display: block; color: #12202A; }
+        .kit-opcion small { display: block; color: #5B6770; font-size: 0.85rem; line-height: 1.35; }
+        .kit-opcion em { font-style: normal; font-weight: 800; color: #12202A; font-variant-numeric: tabular-nums; }
+        .kit-opcion:hover { border-color: #9DAAB1; }
+        .kit-opcion:has(input:checked) { border-color: #12202A; box-shadow: inset 0 0 0 1px #12202A; }
+        .kit-opcion:has(input:focus-visible) { outline: 3px solid #C9A465; outline-offset: 2px; }
+        .kit-extra { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1rem; color: #3D4A54; font-size: 0.95rem; cursor: pointer; }
+        .kit-extra input { width: 20px; height: 20px; margin: 0.15rem 0 0; accent-color: #12202A; flex: none; }
+        .kit-extra b { color: #12202A; white-space: nowrap; }
+        .kit-resumen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #DCE1E3; }
+        .kit-resumen p { margin: 0; display: grid; color: #5B6770; font-size: 0.9rem; }
+        .kit-resumen strong { color: #12202A; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
         .kit-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.75rem; border-radius: 999px; background: #12202A; color: #F1EEE4 !important; font-weight: 700; text-decoration: none; }
         .kit-cta:hover { background: #1E3341; text-decoration: none; }
         .kit :focus-visible { outline-color: #12202A; }
+        @media (prefers-reduced-motion: reduce) { .kit-celular { transition: none; } }
         .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        @media (max-width: 960px) { .planes { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1px solid var(--s-linea); } .plan .plan-para { min-height: 0; } .extras { grid-template-columns: 1fr; } .kit { grid-template-columns: 1fr; } .kit-foto { max-width: 300px; } }
-        @media (max-width: 480px) { .kit-tabla td:nth-child(2) { display: none; } }
+        @media (max-width: 960px) { .planes { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1px solid var(--s-linea); } .plan .plan-para { min-height: 0; } .extras { grid-template-columns: 1fr; } .kit { grid-template-columns: 1fr; } .kit-escena { max-width: 340px; margin-bottom: 1.5rem; } }
+        @media (max-width: 480px) { .kit-opciones { grid-template-columns: 1fr; } }
         .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
         @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
         .seccion-cabeza { margin-bottom: 3rem; max-width: 44rem; }
@@ -467,30 +502,39 @@
                 <li id="p-automatizar"><h3>Automatizaciones</h3><p>Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA.</p><p class="extras-precio">desde <strong>$120.000</strong> por flujo</p></li>
                 <li id="p-mensual"><h3>Acompañamiento mensual</h3><p>Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó. Sin permanencia.</p><p class="extras-precio">desde <strong>$30.000</strong> al mes</p></li>
             </ul>
-            <section class="kit" id="p-nfc" aria-labelledby="kit-titulo">
-                <img class="kit-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 860px) 70vw, 420px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
+            <section class="kit" id="p-nfc" aria-labelledby="kit-titulo" data-kit>
+                <div class="kit-escena" data-estado="inicio">
+                    <img class="kit-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 860px) 80vw, 460px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
+                    <span class="kit-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="kit-celular" role="group" aria-label="Vista previa de lo que ve tu cliente">
+                        <div class="kit-pantalla">
+                            <p class="kit-negocio"><span class="kit-avatar" aria-hidden="true"></span><span><b>Tu negocio</b><small>Escribe una reseña</small></span></p>
+                            <div class="kit-estrellas"><button type="button" class="estrella" data-estrella="1" aria-label="1 estrella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="2" aria-label="2 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="3" aria-label="3 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="4" aria-label="4 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="5" aria-label="5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>
+                            <p class="kit-gracias" aria-live="polite"></p>
+                            <span class="kit-linea" aria-hidden="true"></span><span class="kit-linea corta" aria-hidden="true"></span>
+                            <span class="kit-publicar" aria-hidden="true">Publicar</span>
+                        </div>
+                    </div>
+                    <button type="button" class="kit-probar" data-kit-probar>Ver cómo funciona</button>
+                </div>
                 <div class="kit-texto">
                     <h3 id="kit-titulo">Kit de reseñas en Google</h3>
-                    <p class="kit-lead">Un acrílico para la mesa o la caja con chip NFC y código QR. Tu cliente lo usa antes de irse, mientras todavía se acuerda de cómo lo atendiste.</p>
-                    <ol class="kit-pasos">
-                        <li>Acerca el celular al acrílico o escanea el código</li>
-                        <li>Se abre tu ficha de Google en la ventana de reseña</li>
-                        <li>Elige las estrellas y escribe, sin descargar nada</li>
-                    </ol>
-                    <table class="kit-tabla">
-                        <caption class="visualmente-oculto">Precios del kit de reseñas</caption>
-                        <tbody>
-                            <tr><th scope="row">Básico</th><td>1 acrílico de sobremesa configurado</td><td>$19.990</td></tr>
-                            <tr><th scope="row">Plus</th><td>Acrílico y tarjeta NFC personalizada</td><td>$25.990</td></tr>
-                            <tr><th scope="row">5 mesas</th><td>5 acrílicos para un local chico</td><td>$69.990</td></tr>
-                            <tr><th scope="row">10 mesas</th><td>10 acrílicos y una tarjeta para la caja</td><td>$119.990</td></tr>
-                        </tbody>
-                    </table>
-                    <p class="kit-nota">Seguimiento de reseñas, con respuesta y reporte mensual: $9.990 al mes.</p>
-                    <a class="kit-cta" href="mailto:{{ perfil.correo|default:'delakordillera@proton.me' }}?subject=Kit%20de%20rese%C3%B1as%20NFC">Pedir mi kit</a>
+                    <p class="kit-lead">Un acrílico para la mesa o la caja con chip NFC y código QR. Tu cliente acerca el celular antes de irse y llega directo a dejar su reseña, sin descargar nada.</p>
+                    <fieldset class="kit-opciones">
+                        <legend>Elige tu kit</legend>
+                        <label class="kit-opcion"><input type="radio" name="kit" value="Básico" data-precio="19990"><span><b>Básico</b><small>1 acrílico de sobremesa configurado</small></span><em>$19.990</em></label>
+                        <label class="kit-opcion"><input type="radio" name="kit" value="Plus" data-precio="25990" checked><span><b>Plus</b><small>Acrílico y tarjeta NFC personalizada</small></span><em>$25.990</em></label>
+                        <label class="kit-opcion"><input type="radio" name="kit" value="5 mesas" data-precio="69990"><span><b>5 mesas</b><small>5 acrílicos para un local chico</small></span><em>$69.990</em></label>
+                        <label class="kit-opcion"><input type="radio" name="kit" value="10 mesas" data-precio="119990"><span><b>10 mesas</b><small>10 acrílicos y una tarjeta para la caja</small></span><em>$119.990</em></label>
+                    </fieldset>
+                    <label class="kit-extra"><input type="checkbox" data-kit-seguimiento><span>Agregar seguimiento de reseñas: respuesta y reporte mensual <b>$9.990 al mes</b></span></label>
+                    <div class="kit-resumen">
+                        <p aria-live="polite"><span data-kit-nombre>Kit Plus</span><strong data-kit-total>$25.990</strong><small data-kit-mensual hidden>más $9.990 al mes</small></p>
+                        <a class="kit-cta" data-kit-pedir href="mailto:{{ perfil.correo|default:'delakordillera@proton.me' }}?subject=Kit%20de%20rese%C3%B1as%20Plus">Pedir este kit</a>
+                    </div>
                 </div>
             </section>
-            <p class="nota-servicios">Tu dominio y tu código quedan a tu nombre. Pagas 50% al partir y 50% al publicar; los proyectos sobre $250.000 se pueden pagar en hasta 3 cuotas.</p>
+            <p class="nota-servicios">Si no tienes dominio, te ayudo a contratarlo a tu nombre para que siempre sea tuyo.</p>
         </div>
     </section>
 
@@ -728,10 +772,6 @@
                     <p>Dejo en tu mesa o en la caja un acrílico con un chip NFC y un código QR. El cliente acerca el celular y se abre directo la ventana para dejar su reseña en Google. Todos llegan al mismo lugar, sin filtros ni premios, porque Google no permite filtrar ni premiar reseñas y así no arriesgas que las elimine.</p>
                 </details>
                 <details name="faq">
-                    <summary>¿Puedo pagar en cuotas?</summary>
-                    <p>Sí. Pagas 50% al partir y 50% al publicar, y los proyectos sobre $250.000 se pueden dividir en hasta 3 cuotas.</p>
-                </details>
-                <details name="faq">
                     <summary>¿Qué pasa después de publicar?</summary>
                     <p>A los 30 días revisamos juntos qué funcionó. Si quieres seguir, el acompañamiento mensual incluye hosting, cambios, respuesta a reseñas y un reporte.</p>
                 </details>
@@ -842,6 +882,53 @@
         form.addEventListener('input', actualizar);
         form.addEventListener('submit', function (e) { e.preventDefault(); });
         irA(0, true);
+    })();
+    </script>
+    <script nonce="{{ request.nonce }}">
+    (function () {
+        var kit = document.querySelector('[data-kit]');
+        if (!kit) return;
+        var escena = kit.querySelector('.kit-escena');
+        var probar = kit.querySelector('[data-kit-probar]');
+        var gracias = kit.querySelector('.kit-gracias');
+        var estrellas = kit.querySelectorAll('.estrella');
+        var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var timers = [];
+        function limpiar() { timers.forEach(clearTimeout); timers = []; }
+        function marcar(n) { estrellas.forEach(function (e, i) { e.classList.toggle('activa', i < n); e.setAttribute('aria-pressed', i < n ? 'true' : 'false'); }); }
+        probar.addEventListener('click', function () {
+            limpiar(); marcar(0); gracias.textContent = '';
+            if (quieto) { escena.dataset.estado = 'listo'; probar.textContent = 'Repetir'; return; }
+            escena.dataset.estado = 'inicio';
+            timers.push(setTimeout(function () { escena.dataset.estado = 'cerca'; }, 60));
+            timers.push(setTimeout(function () { escena.dataset.estado = 'leido'; }, 950));
+            timers.push(setTimeout(function () { escena.dataset.estado = 'listo'; probar.textContent = 'Repetir'; }, 2600));
+        });
+        estrellas.forEach(function (e) {
+            e.addEventListener('click', function () {
+                var n = Number(e.dataset.estrella);
+                marcar(n);
+                gracias.textContent = 'Así de rápido califica tu cliente.';
+            });
+        });
+        var correo = kit.querySelector('[data-kit-pedir]');
+        var base = correo.getAttribute('href').split('?')[0];
+        var nombre = kit.querySelector('[data-kit-nombre]');
+        var total = kit.querySelector('[data-kit-total]');
+        var mensual = kit.querySelector('[data-kit-mensual]');
+        var seguimiento = kit.querySelector('[data-kit-seguimiento]');
+        function pesos(n) { return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+        function actualizar() {
+            var elegido = kit.querySelector('input[name="kit"]:checked');
+            if (!elegido) return;
+            nombre.textContent = 'Kit ' + elegido.value;
+            total.textContent = pesos(Number(elegido.dataset.precio));
+            mensual.hidden = !seguimiento.checked;
+            var asunto = 'Kit de reseñas ' + elegido.value + (seguimiento.checked ? ' con seguimiento mensual' : '');
+            correo.href = base + '?subject=' + encodeURIComponent(asunto);
+        }
+        kit.addEventListener('change', actualizar);
+        actualizar();
     })();
     </script>
 {% endblock %}
