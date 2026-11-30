@@ -73,6 +73,31 @@
         .collage-item:hover .collage-nombre, .collage-item:focus-visible .collage-nombre { opacity: 1; translate: -50% 0; }
 
         .seccion { padding-block: clamp(4.5rem, 10vw, 8rem); }
+
+        /* Dónde se te escapan clientes: cuatro problemas que llevan a su servicio */
+        #problemas { padding-bottom: 0; }
+        .fugas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+        .fuga { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; height: 100%; min-height: 11rem; padding: 1.4rem 1.4rem 1.2rem; border: 1.5px solid var(--linea); border-radius: 16px; background: var(--superficie); text-decoration: none; transition: border-color .2s ease, transform .2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .fuga strong { color: var(--tinta); font-size: 1.12rem; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+        .fuga span { color: var(--acento); font-weight: 700; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
+        .fuga:hover { border-color: var(--acento); transform: translateY(-3px); text-decoration: none; }
+        .fuga:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+        @media (max-width: 960px) { .fugas { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 520px) { .fugas { grid-template-columns: 1fr; } .fuga { min-height: 0; } }
+
+        /* Precios dentro de los servicios */
+        .precio { margin: 1rem 0 0; color: var(--s-tenue); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+        .precio strong { color: var(--s-oro); font-size: 1.15rem; font-weight: 800; }
+        .foco[id] { scroll-margin-top: 6rem; }
+        .niveles { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; position: relative; }
+        .niveles li { display: grid; gap: 0.15rem; padding: 0.85rem 1rem; border: 1px solid var(--s-linea); border-radius: 12px; background: rgba(11, 12, 10, 0.5); }
+        .niveles b { color: var(--s-tinta); font-weight: 700; }
+        .niveles small { color: var(--s-tenue); font-size: 0.88rem; line-height: 1.35; }
+        .niveles em { font-style: normal; color: var(--s-oro); font-weight: 800; font-variant-numeric: tabular-nums; }
+        .nfc-foto { width: 100%; max-width: 30rem; height: auto; margin: -0.5rem auto 0; position: relative; }
+        .foco-grande:has(.nfc-foto) h3 { margin-top: 0.5rem; }
+        .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
+        @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
         .seccion-cabeza { margin-bottom: 3rem; max-width: 44rem; }
         .seccion-cabeza p { margin-top: 1rem; font-size: 1.15rem; }
 
@@ -276,11 +301,11 @@
         <canvas id="topografia" aria-hidden="true"></canvas>
         <div class="contenedor portada-grid">
             <div>
-                <h1 id="titulo" data-titulo-portada>Sitios web que traen clientes a negocios locales</h1>
-                <p class="portada-lead" data-entra>Diseño y programo tu sitio, lo dejo listo para que te encuentren en Google y te escriban por WhatsApp, y después me encargo de mantenerlo.</p>
+                <h1 id="titulo" data-titulo-portada>Primero entiendo tu negocio. Después lo programo.</h1>
+                <p class="portada-lead" data-entra>Webs, Google, reseñas y automatizaciones para negocios en Chile. Veo dónde se te escapan clientes y horas de trabajo, construyo lo justo y lo medimos.</p>
                 <div class="portada-ctas" data-entra>
                     <a href="#cotizar" class="cta-principal">
-                        <span>Cotizar mi sitio</span>
+                        <span>Pedir un diagnóstico gratis</span>
                         <span class="cta-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     </a>
                     <a href="#proyectos" class="cta-secundario">
@@ -288,7 +313,7 @@
                         <span>Ver proyectos</span>
                     </a>
                 </div>
-                <p class="cta-nota" data-entra>Tres preguntas, un minuto y sin compromiso.</p>
+                <p class="cta-nota" data-entra>20 minutos de conversación y un informe de una página con lo que haría primero. Sin compromiso.</p>
                 {% with p=proyectos.0 %}{% with m=p.metricas_validas.0 %}{% if m %}
                 <p class="prueba" data-entra><strong>{{ m.valor }}</strong><span>{{ m.etiqueta|capfirst }} de {{ p.titulo }}{% if '28 días' in m.nota %} en 28 días{% endif %}.</span></p>
                 {% endif %}{% endwith %}{% endwith %}
@@ -302,6 +327,19 @@
                 {% endif %}{% endfor %}
             </div>
         </div>
+    </section>
+
+    <section id="problemas" class="seccion contenedor" aria-labelledby="problemas-titulo">
+        <div class="seccion-cabeza">
+            <h2 id="problemas-titulo">¿Dónde se te escapan clientes?</h2>
+            <p>Casi siempre es uno de estos cuatro. Elige el que más se parece a tu negocio.</p>
+        </div>
+        <ul class="fugas" role="list">
+            <li><a class="fuga" href="#p-encuentren"><strong>No apareces cuando te buscan en Google</strong><span>Que te encuentren</span></a></li>
+            <li><a class="fuga" href="#p-reserven"><strong>Te encuentran, pero no te escriben ni reservan</strong><span>Que te reserven</span></a></li>
+            <li><a class="fuga" href="#p-nfc"><strong>Tus clientes salen contentos, pero casi nadie deja reseña</strong><span>Reseñas con un toque</span></a></li>
+            <li><a class="fuga" href="#p-automatizar"><strong>Pierdes horas respondiendo lo mismo o anotando a mano</strong><span>Menos trabajo manual</span></a></li>
+        </ul>
     </section>
 
     <section id="proyectos" class="seccion contenedor" aria-labelledby="proyectos-titulo">
@@ -343,41 +381,69 @@
     <section id="servicios" class="servicios-oscura oscura" aria-labelledby="servicios-titulo">
         <div class="contenedor">
             <div class="seccion-cabeza">
-                <h2 id="servicios-titulo">Lo que hago</h2>
-                <p>Cada proyecto se cotiza según lo que tu negocio necesita.</p>
+                <h2 id="servicios-titulo">Servicios y precios</h2>
+                <p>Precios de referencia, en pesos chilenos. Cada proyecto parte con un diagnóstico; si no necesitas un sitio nuevo, te lo digo.</p>
             </div>
             <ul class="bento" data-foco>
-                <li class="foco foco-grande">
-                    <img class="dlk-fondo" src="{% static 'main/marca/dlk-dorado.svg' %}" alt="" width="1253" height="1305" loading="lazy">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                    <h3>Sitio web para tu negocio</h3>
-                    <p>Diseño, desarrollo y publicación de un sitio rápido, pensado primero para el celular, con tu carta, tus servicios y tus datos de contacto a un toque.</p>
+                <li class="foco foco-grande" id="p-nfc">
+                    <img class="nfc-foto" src="{% static 'main/nfc/kit-resenas.webp' %}" srcset="{% static 'main/nfc/kit-resenas-640.webp' %} 646w, {% static 'main/nfc/kit-resenas.webp' %} 970w" sizes="(max-width: 960px) 90vw, 560px" alt="Acrílico de mesa y tarjeta NFC para pedir reseñas en Google, con espacio para el logo del negocio" width="970" height="810" loading="lazy" decoding="async">
+                    <h3>Reseñas en Google con un toque</h3>
+                    <p>Tus clientes acercan el celular al acrílico de la mesa o la caja y llegan directo a dejar su reseña. Sin apps y con código QR de respaldo para cualquier teléfono.</p>
+                    <ul class="niveles" role="list">
+                        <li><b>Básico</b><small>Acrílico de sobremesa configurado</small><em>$19.990</em></li>
+                        <li><b>Plus</b><small>Acrílico y tarjeta personalizada con tu logo</small><em>$25.990</em></li>
+                        <li><b>5 mesas</b><small>Cinco acrílicos para un local chico</small><em>$69.990</em></li>
+                        <li><b>10 mesas</b><small>Diez acrílicos y una tarjeta para la caja</small><em>$119.990</em></li>
+                    </ul>
+                    <p class="precio">Seguimiento mensual de reseñas, con respuesta y reporte: <strong>$9.990</strong> al mes.</p>
                 </li>
-                <li class="foco">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg>
-                    <h3>Reservas por WhatsApp</h3>
-                    <p>Botones con el mensaje ya escrito: tu cliente solo toca enviar.</p>
-                </li>
-                <li class="foco">
+                <li class="foco" id="p-encuentren">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                    <h3>Aparecer en Google y Maps</h3>
-                    <p>Ficha de Google ordenada, SEO local y datos estructurados.</p>
+                    <h3>Que te encuentren</h3>
+                    <p>Ficha de Google ordenada, página de presentación, SEO local y kit de reseñas incluido.</p>
+                    <p class="precio">Desde <strong>$120.000</strong></p>
+                </li>
+                <li class="foco" id="p-reserven">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg>
+                    <h3>Que te reserven</h3>
+                    <p>Sitio completo para celular, carta o servicios, y WhatsApp con el mensaje ya escrito.</p>
+                    <p class="precio">Desde <strong>$250.000</strong></p>
+                </li>
+                <li class="foco">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h3M7.5 16.5h3M13.5 13h3"/></svg>
+                    <h3>Agenda o sistema a medida</h3>
+                    <p>Reservas en línea, panel que tú administras y avisos automáticos.</p>
+                    <p class="precio">Desde <strong>$220.000</strong></p>
+                </li>
+                <li class="foco">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>
+                    <h3>Que te compren</h3>
+                    <p>Tienda online con pagos, catálogo y despacho.</p>
+                    <p class="precio">Desde <strong>$400.000</strong></p>
+                </li>
+                <li class="foco" id="p-automatizar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>
+                    <h3>Menos trabajo manual</h3>
+                    <p>Formularios conectados a planillas, avisos y respuestas de WhatsApp asistidas con IA.</p>
+                    <p class="precio">Desde <strong>$120.000</strong> por flujo</p>
                 </li>
                 <li class="foco foco-ancho">
                     <div>
-                        <h3>Sistemas a medida</h3>
-                        <p>Agendas, bases de datos y paneles en Django que tú mismo administras.</p>
+                        <h3>Acompañamiento mensual</h3>
+                        <p>Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó.</p>
+                        <p class="precio">Desde <strong>$30.000</strong> al mes. Sin permanencia.</p>
                     </div>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h3M7.5 16.5h3M13.5 13h3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>
                 </li>
             </ul>
+            <p class="nota-servicios">Tu dominio y tu código quedan a tu nombre. Pagas 50% al partir y 50% al publicar; los proyectos sobre $250.000 se pueden pagar en hasta 3 cuotas.</p>
         </div>
     </section>
 
     <section id="cotizar" class="seccion contenedor" aria-labelledby="cotizar-titulo">
         <div class="seccion-cabeza">
             <h2 id="cotizar-titulo">Arma tu proyecto</h2>
-            <p>Tres preguntas cortas. Al final te dejo el correo de consulta listo para enviar.</p>
+            <p>Tres preguntas cortas para pedir tu diagnóstico. Al final te dejo el correo listo para enviar.</p>
         </div>
         <div class="cotizador">
             <form class="asistente" id="asistente" novalidate>
@@ -426,6 +492,12 @@
                         <label class="t-opcion"><input type="checkbox" name="necesidad" value="Mejorar el sitio que ya tengo"><span class="cara">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
                             <strong>Mejorar mi sitio</strong><small>Rediseño o arreglos</small></span></label>
+                        <label class="t-opcion"><input type="checkbox" name="necesidad" value="Kit de reseñas NFC"><span class="cara">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>
+                            <strong>Reseñas en Google</strong><small>Kit NFC para mesas o caja</small></span></label>
+                        <label class="t-opcion"><input type="checkbox" name="necesidad" value="Automatizar tareas repetidas"><span class="cara">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>
+                            <strong>Automatizar tareas</strong><small>Mensajes, planillas y avisos</small></span></label>
                     </div>
                 </fieldset>
 
@@ -490,7 +562,7 @@
         <div class="contenedor">
             <div class="seccion-cabeza">
                 <h2 id="sobre-titulo">Código y personas</h2>
-                <p>Programo como desarrollador y observo como antropólogo. Así construyo sitios que funcionan y que tus clientes entienden.</p>
+                <p>Programo como desarrollador y observo como antropólogo. Por eso no vendo planes por cantidad de secciones: empiezo por tus clientes, no por una plantilla, y te muestro con números si funcionó.</p>
             </div>
             <div class="mitades">
                 <div class="mitad">
@@ -542,7 +614,7 @@
     <section id="ruta" class="seccion contenedor" aria-labelledby="ruta-titulo">
         <div class="seccion-cabeza">
             <h2 id="ruta-titulo">Cómo trabajo</h2>
-            <p>Cuatro paradas, sin letra chica. Toca cada una para ver qué pasa y qué te llevas.</p>
+            <p>Cuatro paradas, sin letra chica. Empiezo entendiendo tu negocio y termino midiendo si funcionó.</p>
         </div>
         <div class="ruta" data-ruta>
             <svg class="ruta-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -561,7 +633,7 @@
         <div class="ruta-paneles">
             <div class="ruta-panel" role="tabpanel" id="etapa-1" aria-labelledby="hito-1">
                 <div><h3>Conversamos</h3><p>Me cuentas qué vendes y yo pregunto lo que casi nadie pregunta: cómo te encuentran hoy, qué duda tiene un cliente antes de escribirte y por qué se va sin comprar. De ahí sale lo que tu sitio tiene que resolver.</p></div>
-                <ul class="recibes"><li>Diagnóstico de cómo te encuentran hoy</li><li>Propuesta y cotización clara</li></ul>
+                <ul class="recibes"><li>Diagnóstico de 20 minutos</li><li>Informe de una página</li><li>Propuesta con precio cerrado</li></ul>
             </div>
             <div class="ruta-panel" role="tabpanel" id="etapa-2" aria-labelledby="hito-2" hidden>
                 <div><h3>Diseño</h3><p>Ves tu sitio antes de que exista una sola línea de código. Lo recorres en tu celular, opinas y lo ajustamos hasta que se sienta tuyo. Nada de sorpresas al final.</p></div>
@@ -572,8 +644,8 @@
                 <ul class="recibes"><li>Sitio funcionando para que lo pruebes</li><li>Conexión con WhatsApp y Google</li></ul>
             </div>
             <div class="ruta-panel" role="tabpanel" id="etapa-4" aria-labelledby="hito-4" hidden>
-                <div><h3>En línea</h3><p>Lo publico con tu dominio y no desaparezco. Si cambias precios, horarios o la carta, me escribes y lo actualizo.</p></div>
-                <ul class="recibes"><li>Sitio publicado con tu dominio</li><li>Ficha de Google ordenada</li><li>Cambios y mantención</li></ul>
+                <div><h3>En línea</h3><p>Lo publico con tu dominio y no desaparezco. A los 30 días revisamos los números: visitas, mensajes, reservas o reseñas. Si cambias precios, horarios o la carta, me escribes y lo actualizo.</p></div>
+                <ul class="recibes"><li>Sitio publicado con tu dominio</li><li>Ficha de Google ordenada</li><li>Medición a los 30 días</li></ul>
             </div>
         </div>
     </section>
@@ -584,7 +656,7 @@
             <div>
                 <details name="faq">
                     <summary>¿Cuánto cuesta un sitio?</summary>
-                    <p>Depende de lo que necesites: cuántas páginas, si lleva reservas o un sistema a medida. Escríbeme con lo que tienes en mente y te envío una cotización.</p>
+                    <p>Una página para que te encuentren parte en $120.000, un sitio completo con reservas en $250.000 y una tienda online en $400.000. El precio final depende de lo que necesites y te lo doy cerrado después del diagnóstico.</p>
                 </details>
                 <details name="faq">
                     <summary>¿Cuánto se demora?</summary>
@@ -599,8 +671,16 @@
                     <p>Sí, si lo necesitas: puedo incluir un panel para que cambies textos, precios o fotos. Si prefieres, hago los cambios yo como parte de la mantención.</p>
                 </details>
                 <details name="faq">
+                    <summary>¿Cómo funciona el kit de reseñas?</summary>
+                    <p>Dejo en tu mesa o en la caja un acrílico con un chip NFC y un código QR. El cliente acerca el celular y se abre directo la ventana para dejar su reseña en Google. Todos llegan al mismo lugar, sin filtros ni premios, porque así lo exigen las reglas de Google y así tus reseñas no se borran.</p>
+                </details>
+                <details name="faq">
+                    <summary>¿Puedo pagar en cuotas?</summary>
+                    <p>Sí. Pagas 50% al partir y 50% al publicar, y los proyectos sobre $250.000 se pueden dividir en hasta 3 cuotas.</p>
+                </details>
+                <details name="faq">
                     <summary>¿Qué pasa después de publicar?</summary>
-                    <p>Sigo disponible para cambios y mejoras. Reviso que el sitio cargue bien en celular y que siga apareciendo en Google.</p>
+                    <p>A los 30 días revisamos juntos qué funcionó. Si quieres seguir, el acompañamiento mensual incluye hosting, cambios, respuesta a reseñas y un reporte.</p>
                 </details>
             </div>
         </div>
@@ -674,8 +754,8 @@
             var listo = !!valor('rubro') && marcados('necesidad').length > 0;
             if (listo) {
                 var negocio = form.negocio.value.trim();
-                var asunto = 'Consulta por un sitio web' + (negocio ? ' para ' + negocio : '');
-                var cuerpo = 'Hola, me interesa cotizar un sitio.\n\n' + lineas.join('\n') + '\n\nMi teléfono o forma de contacto: ';
+                var asunto = 'Consulta para mi negocio' + (negocio ? ' para ' + negocio : '');
+                var cuerpo = 'Hola, me interesa un diagnóstico para mi negocio.\n\n' + lineas.join('\n') + '\n\nMi teléfono o forma de contacto: ';
                 enviar.href = 'mailto:' + correo + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
                 enviar.removeAttribute('aria-disabled');
                 copiar.disabled = false;

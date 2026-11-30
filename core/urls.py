@@ -5,11 +5,11 @@ from django.conf.urls.static import static
 from django.http import HttpResponse
 from core.security import csp_report, admin_2fa_verify
 
-SECURITY_TXT = """Contact: mailto:delakordillera@gmail.com
+SECURITY_TXT = f"""Contact: mailto:delakordillera@gmail.com
 Expires: 2027-01-01T00:00:00.000Z
 Preferred-Languages: es en
-Canonical: https://delakordillera.pythonanywhere.com/.well-known/security.txt
-Policy: https://delakordillera.pythonanywhere.com/
+Canonical: {settings.SITIO_URL}/.well-known/security.txt
+Policy: {settings.SITIO_URL}/
 """
 
 urlpatterns = [

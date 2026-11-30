@@ -1,5 +1,6 @@
 import json
 
+from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 from django.urls import reverse
@@ -9,7 +10,7 @@ from django.utils.text import slugify
 
 from .models import Perfil, Proyecto
 
-SITIO = "https://delakordillera.pythonanywhere.com"
+SITIO = settings.SITIO_URL
 
 # Color de marca de cada cliente, tomado de su propio sitio. Se usa como
 # fondo de las capturas: cada proyecto se presenta con su identidad.

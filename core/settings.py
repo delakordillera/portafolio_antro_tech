@@ -57,7 +57,15 @@ if not SECRET_KEY:
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['delakordillera.pythonanywhere.com']
+# Dirección pública del sitio. Al conectar el dominio propio, define en
+# PythonAnywhere > Web > Environment variables:
+#   SITIO_URL=https://tudominio.cl
+#   DOMINIOS_EXTRA=tudominio.cl,www.tudominio.cl
+SITIO_URL = os.environ.get('SITIO_URL', 'https://delakordillera.pythonanywhere.com').rstrip('/')
+DOMINIOS_EXTRA = [d.strip() for d in os.environ.get('DOMINIOS_EXTRA', '').split(',') if d.strip()]
+
+ALLOWED_HOSTS = ['delakordillera.pythonanywhere.com'] + DOMINIOS_EXTRA
+CSRF_TRUSTED_ORIGINS = [f'https://{d}' for d in DOMINIOS_EXTRA]
 if DEBUG:
     ALLOWED_HOSTS += ['127.0.0.1', 'localhost']
 
@@ -116,6 +124,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.media',
                 'comunidad.context_processors.notificaciones_pendientes',
+                'main.context_processors.sitio',
             ],
         },
     },
