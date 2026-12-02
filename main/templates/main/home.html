@@ -115,11 +115,22 @@
 
         /* Kit de reseñas: panel claro del mismo tono que la foto, con demostración y selector */
         .kit { margin-top: clamp(3.5rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); background: #F8F8F7; color: #2A3640; border-radius: 26px; padding: clamp(1.25rem, 4vw, 3.5rem); }
-        .kit-escena { position: relative; max-width: 460px; width: 100%; justify-self: center; }
-        .kit-foto { width: 100%; }
-        .kit-celular { position: absolute; width: 40%; aspect-ratio: 9 / 18.5; right: -4%; bottom: 4%; border-radius: 26px; background: #12202A; padding: 7px; box-shadow: 0 30px 50px -24px rgba(18, 32, 42, 0.55); opacity: 0; transform: translate(30%, 25%) rotate(10deg); transition: transform .9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity .4s ease; pointer-events: none; }
-        .kit-pantalla { height: 100%; border-radius: 20px; background: #FFFFFF; padding: 14% 9% 9%; display: flex; flex-direction: column; gap: 0.55rem; overflow: hidden; }
-        .kit-pantalla p { margin: 0; }
+        .kit-demo { display: grid; gap: 1.25rem; justify-items: center; max-width: 460px; width: 100%; justify-self: center; }
+        .kit-escena { position: relative; width: 100%; }
+        .kit-foto { width: 82%; display: block; }
+        .kit-celular { position: absolute; width: 40%; aspect-ratio: 9 / 18.5; right: 3%; bottom: 2%; border-radius: 26px; background: #12202A; padding: 7px; box-shadow: 0 30px 50px -24px rgba(18, 32, 42, 0.55); transform: rotate(5deg); transition: transform .8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .kit-escena[data-estado="cerca"] .kit-celular, .kit-escena[data-estado="leyendo"] .kit-celular { transform: translate(-42%, -12%) rotate(-8deg); }
+        .kit-escena.sin-transicion .kit-celular, .kit-escena.sin-transicion .kit-vista { transition: none !important; }
+        .kit-pantalla { position: relative; height: 100%; border-radius: 20px; background: #FFFFFF; overflow: hidden; }
+        .kit-vista { position: absolute; inset: 0; padding: 14% 9% 9%; display: flex; flex-direction: column; gap: 0.55rem; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+        .kit-vista p { margin: 0; }
+        .kit-vista-inicio, .kit-vista-leyendo, .kit-vista-gracias { align-items: center; justify-content: center; text-align: center; color: #12202A; font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
+        .kit-vista-gracias small { color: #5B6770; font-weight: 500; font-size: 0.68rem; }
+        .kit-escena[data-estado="inicio"] .kit-vista-inicio, .kit-escena[data-estado="cerca"] .kit-vista-inicio, .kit-escena[data-estado="leyendo"] .kit-vista-leyendo, .kit-escena[data-estado="resena"] .kit-vista-resena, .kit-escena[data-estado="gracias"] .kit-vista-gracias { opacity: 1; visibility: visible; }
+        .kit-nfc { width: 44%; color: #5B6770; }
+        .kit-ok { width: 40%; color: #2E7D4F; }
+        .kit-cargando { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #DCE1E3; border-top-color: #4285F4; animation: girar-kit .8s linear infinite; }
+        @keyframes girar-kit { to { rotate: 360deg; } }
         .kit-negocio { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; line-height: 1.2; color: #12202A; }
         .kit-negocio small { display: block; color: #5B6770; font-size: 0.66rem; }
         .kit-avatar { width: 22px; height: 22px; border-radius: 50%; background: #DCE1E3; flex: none; }
@@ -129,21 +140,27 @@
         .estrella.activa { color: #E3A62F; }
         .estrella:hover { transform: scale(1.12); }
         .estrella:focus-visible { outline: 2px solid #12202A; outline-offset: 1px; border-radius: 4px; }
-        .kit-gracias { min-height: 1.1em; font-size: 0.7rem; color: #2E7D4F; font-weight: 700; }
         .kit-linea { display: block; height: 6px; border-radius: 3px; background: #EEF1F2; }
         .kit-linea.corta { width: 60%; }
         .kit-publicar { margin-top: auto; align-self: flex-end; font-size: 0.66rem; font-weight: 700; color: #FFFFFF; background: #12202A; border-radius: 999px; padding: 0.3rem 0.8rem; }
-        .kit-ondas { position: absolute; left: 50%; top: 56%; width: 1px; height: 1px; pointer-events: none; }
+        .kit-ondas { position: absolute; left: 42%; top: 64%; width: 1px; height: 1px; pointer-events: none; }
         .kit-ondas i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 2px solid #C9A465; opacity: 0; }
-        .kit-escena[data-estado="cerca"] .kit-celular, .kit-escena[data-estado="leido"] .kit-celular, .kit-escena[data-estado="listo"] .kit-celular { opacity: 1; transform: translate(0, 0) rotate(-5deg); pointer-events: auto; }
-        .kit-escena[data-estado="leido"] .kit-ondas i { animation: onda 1.2s ease-out 2; }
-        .kit-escena[data-estado="leido"] .kit-ondas i:nth-child(2) { animation-delay: .2s; }
-        .kit-escena[data-estado="leido"] .kit-ondas i:nth-child(3) { animation-delay: .4s; }
-        @keyframes onda { from { opacity: 0.9; scale: 0.4; } to { opacity: 0; scale: 1.6; } }
-        .kit-probar { position: absolute; left: 50%; bottom: -0.5rem; translate: -50% 0; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 0; background: #12202A; color: #F1EEE4; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 14px 30px -16px rgba(18, 32, 42, 0.7); }
+        .kit-escena[data-estado="leyendo"] .kit-ondas i { animation: onda 1.1s ease-out infinite; }
+        .kit-escena[data-estado="leyendo"] .kit-ondas i:nth-child(2) { animation-delay: .2s; }
+        .kit-escena[data-estado="leyendo"] .kit-ondas i:nth-child(3) { animation-delay: .4s; }
+        @keyframes onda { from { opacity: 0.8; transform: scale(0.4); } to { opacity: 0; transform: scale(1.6); } }
+        .kit-control { display: grid; justify-items: center; gap: 0.75rem; width: 100%; }
+        .kit-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; counter-reset: paso; }
+        .kit-pasos li { counter-increment: paso; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 999px; background: #EEF1F2; color: #5B6770; font-size: 0.85rem; font-weight: 600; transition: background-color .3s ease, color .3s ease; }
+        .kit-pasos li::before { content: counter(paso); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; font-size: 0.75rem; }
+        .kit-pasos li.hecho { background: #12202A; color: #F1EEE4; }
+        .kit-pasos li.hecho::before { background: #C9A465; color: #12202A; }
+        .kit-estado { margin: 0; min-height: 1.4em; color: #3D4A54; font-size: 0.95rem; text-align: center; }
+        .kit-probar { min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 0; background: #12202A; color: #F1EEE4; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 14px 30px -16px rgba(18, 32, 42, 0.7); transition: background-color .2s ease, opacity .2s ease; }
         .kit-probar:hover { background: #1E3341; }
+        .kit-probar[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
         .kit-probar:focus-visible { outline: 3px solid #C9A465; outline-offset: 3px; }
-        html:not(.js) .kit-probar, html:not(.js) .kit-celular { display: none; }
+        html:not(.js) .kit-control, html:not(.js) .kit-celular { display: none; }
         .kit h3 { color: #12202A; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; margin: 0 0 0.75rem; }
         .kit .kit-lead { color: #3D4A54; font-size: 1.08rem; }
         .kit-opciones { border: 0; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
@@ -165,9 +182,9 @@
         .kit-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.75rem; border-radius: 999px; background: #12202A; color: #F1EEE4 !important; font-weight: 700; text-decoration: none; }
         .kit-cta:hover { background: #1E3341; text-decoration: none; }
         .kit :focus-visible { outline-color: #12202A; }
-        @media (prefers-reduced-motion: reduce) { .kit-celular { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .kit-celular { transition: none; } .kit-cargando, .kit-escena[data-estado="leyendo"] .kit-ondas i { animation: none; } }
         .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        @media (max-width: 960px) { .planes { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1px solid var(--s-linea); } .plan .plan-para { min-height: 0; } .extras { grid-template-columns: 1fr; } .kit { grid-template-columns: 1fr; } .kit-escena { max-width: 340px; margin-bottom: 1.5rem; } }
+        @media (max-width: 960px) { .planes { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1px solid var(--s-linea); } .plan .plan-para { min-height: 0; } .extras { grid-template-columns: 1fr; } .kit { grid-template-columns: 1fr; } .kit-demo { max-width: 360px; margin-bottom: 1.5rem; } }
         @media (max-width: 480px) { .kit-opciones { grid-template-columns: 1fr; } }
         .nota-servicios { margin-top: 1.5rem; color: var(--s-tenue); max-width: 60ch; }
         @media (max-width: 600px) { .niveles { grid-template-columns: 1fr; } }
@@ -491,7 +508,7 @@
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tienda en Shopify o hecha a medida</li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pagos y opciones de despacho configurados</li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Catálogo cargado con tus productos</li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ficha de Google y SEO local</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>SEO de la tienda: títulos, descripciones y fichas de producto</li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Revisión de resultados a los 30 días</li>
                     </ul>
                     <a class="plan-cta" href="#cotizar">Pedir diagnóstico</a>
@@ -503,19 +520,43 @@
                 <li id="p-mensual"><h3>Acompañamiento mensual</h3><p>Hosting, dos cambios al mes, respuesta a reseñas y un reporte de qué funcionó. Sin permanencia.</p><p class="extras-precio">desde <strong>$30.000</strong> al mes</p></li>
             </ul>
             <section class="kit" id="p-nfc" aria-labelledby="kit-titulo" data-kit>
+                <div class="kit-demo">
                 <div class="kit-escena" data-estado="inicio">
                     <img class="kit-foto" src="{% static 'main/nfc/acrilico-800.webp' %}" srcset="{% static 'main/nfc/acrilico-560.webp' %} 560w, {% static 'main/nfc/acrilico-800.webp' %} 800w" sizes="(max-width: 860px) 80vw, 460px" alt="Acrílico de mesa con chip NFC y código QR para calificar el negocio en Google" width="800" height="1000" loading="lazy" decoding="async">
                     <span class="kit-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
                     <div class="kit-celular" role="group" aria-label="Vista previa de lo que ve tu cliente">
                         <div class="kit-pantalla">
-                            <p class="kit-negocio"><span class="kit-avatar" aria-hidden="true"></span><span><b>Tu negocio</b><small>Escribe una reseña</small></span></p>
-                            <div class="kit-estrellas"><button type="button" class="estrella" data-estrella="1" aria-label="1 estrella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="2" aria-label="2 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="3" aria-label="3 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="4" aria-label="4 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="5" aria-label="5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>
-                            <p class="kit-gracias" aria-live="polite"></p>
-                            <span class="kit-linea" aria-hidden="true"></span><span class="kit-linea corta" aria-hidden="true"></span>
-                            <span class="kit-publicar" aria-hidden="true">Publicar</span>
+                            <div class="kit-vista kit-vista-inicio">
+                                <svg class="kit-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M2.5 9a5 5 0 0 1 0 6M20.5 9a5 5 0 0 1 0 6"/></svg>
+                                <p>Acerca el celular al acrílico</p>
+                            </div>
+                            <div class="kit-vista kit-vista-leyendo">
+                                <span class="kit-cargando" aria-hidden="true"></span>
+                                <p>Abriendo Google…</p>
+                            </div>
+                            <div class="kit-vista kit-vista-resena">
+                                <p class="kit-negocio"><span class="kit-avatar" aria-hidden="true"></span><span><b>Tu negocio</b><small>Toca las estrellas</small></span></p>
+                                <div class="kit-estrellas"><button type="button" class="estrella" data-estrella="1" aria-label="1 estrella" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="2" aria-label="2 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="3" aria-label="3 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="4" aria-label="4 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><button type="button" class="estrella" data-estrella="5" aria-label="5 estrellas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>
+                                <span class="kit-linea" aria-hidden="true"></span><span class="kit-linea corta" aria-hidden="true"></span>
+                                <span class="kit-publicar" aria-hidden="true">Publicar</span>
+                            </div>
+                            <div class="kit-vista kit-vista-gracias">
+                                <svg class="kit-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+                                <p>Reseña publicada</p>
+                                <small>Sin descargar ninguna aplicación.</small>
+                            </div>
                         </div>
                     </div>
-                    <button type="button" class="kit-probar" data-kit-probar>Ver cómo funciona</button>
+                </div>
+                <div class="kit-control">
+                    <ol class="kit-pasos" aria-label="Cómo funciona">
+                        <li data-paso-kit="cerca">Acerca</li>
+                        <li data-paso-kit="leyendo">Abre Google</li>
+                        <li data-paso-kit="resena">Califica</li>
+                    </ol>
+                    <p class="kit-estado" aria-live="polite"></p>
+                    <button type="button" class="kit-probar" data-kit-probar>Probar como cliente</button>
+                </div>
                 </div>
                 <div class="kit-texto">
                     <h3 id="kit-titulo">Kit de reseñas en Google</h3>
@@ -890,25 +931,47 @@
         if (!kit) return;
         var escena = kit.querySelector('.kit-escena');
         var probar = kit.querySelector('[data-kit-probar]');
-        var gracias = kit.querySelector('.kit-gracias');
+        var estado = kit.querySelector('.kit-estado');
+        var pasos = kit.querySelectorAll('[data-paso-kit]');
         var estrellas = kit.querySelectorAll('.estrella');
         var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var timers = [];
+        var orden = ['cerca', 'leyendo', 'resena'];
+        var textos = { cerca: 'Tu cliente acerca el celular al acrílico.', leyendo: 'El chip abre tu ficha de Google al instante.', resena: 'Elige las estrellas como lo haría tu cliente.' };
         function limpiar() { timers.forEach(clearTimeout); timers = []; }
         function marcar(n) { estrellas.forEach(function (e, i) { e.classList.toggle('activa', i < n); e.setAttribute('aria-pressed', i < n ? 'true' : 'false'); }); }
-        probar.addEventListener('click', function () {
-            limpiar(); marcar(0); gracias.textContent = '';
-            if (quieto) { escena.dataset.estado = 'listo'; probar.textContent = 'Repetir'; return; }
+        function ir(nuevo) {
+            escena.dataset.estado = nuevo;
+            var i = orden.indexOf(nuevo === 'gracias' ? 'resena' : nuevo);
+            pasos.forEach(function (p, j) { p.classList.toggle('hecho', j <= i); });
+            if (textos[nuevo]) estado.textContent = textos[nuevo];
+        }
+        function ocupado(si) {
+            probar.setAttribute('aria-disabled', si ? 'true' : 'false');
+            probar.textContent = si ? 'Mostrando…' : 'Volver a probar';
+        }
+        function reiniciar() {
+            limpiar(); marcar(0);
+            escena.classList.add('sin-transicion');
             escena.dataset.estado = 'inicio';
-            timers.push(setTimeout(function () { escena.dataset.estado = 'cerca'; }, 60));
-            timers.push(setTimeout(function () { escena.dataset.estado = 'leido'; }, 950));
-            timers.push(setTimeout(function () { escena.dataset.estado = 'listo'; probar.textContent = 'Repetir'; }, 2600));
+            pasos.forEach(function (p) { p.classList.remove('hecho'); });
+            void escena.offsetWidth;
+            escena.classList.remove('sin-transicion');
+        }
+        probar.addEventListener('click', function () {
+            if (probar.getAttribute('aria-disabled') === 'true') return;
+            reiniciar(); ocupado(true);
+            var t = quieto ? [0, 700, 1500] : [80, 900, 2200];
+            timers.push(setTimeout(function () { ir('cerca'); }, t[0]));
+            timers.push(setTimeout(function () { ir('leyendo'); }, t[1]));
+            timers.push(setTimeout(function () { ir('resena'); ocupado(false); var e = estrellas[estrellas.length - 1]; if (e && kit.contains(document.activeElement)) e.focus({ preventScroll: true }); }, t[2]));
         });
         estrellas.forEach(function (e) {
             e.addEventListener('click', function () {
                 var n = Number(e.dataset.estrella);
-                marcar(n);
-                gracias.textContent = 'Así de rápido califica tu cliente.';
+                marcar(n); limpiar();
+                estado.textContent = n >= 4 ? 'Así de rápido te deja una reseña de ' + n + ' estrellas.' : 'Con ' + n + (n > 1 ? ' estrellas' : ' estrella') + ' igual sirve: te enteras y puedes responder.';
+                timers.push(setTimeout(function () { escena.dataset.estado = 'gracias'; }, 700));
             });
         });
         var correo = kit.querySelector('[data-kit-pedir]');
